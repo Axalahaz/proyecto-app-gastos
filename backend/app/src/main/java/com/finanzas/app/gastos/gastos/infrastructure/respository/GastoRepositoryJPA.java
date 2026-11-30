@@ -11,7 +11,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.finanzas.app.gastos.gastos.infrastructure.GastoEntityJPA;
-import com.finanzas.app.gastos.recurrentes.domain.EstadoConf;
+import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
 
 @Repository
 public interface GastoRepositoryJPA extends JpaRepository<GastoEntityJPA, Long>{
@@ -27,12 +27,12 @@ public interface GastoRepositoryJPA extends JpaRepository<GastoEntityJPA, Long>{
 		    FROM GastoEntityJPA g
 		    WHERE g.confGastoRecurrenteId = :confGastoRecurrenteId
 		        AND g.estado = 'ACTIVO'
-		        AND g.fechaCreacion >= :desde
-		        AND g.fechaCreacion < :hasta
+		        AND g.fechaPagoRecurrente >= :desde
+		        AND g.fechaPagoRecurrente < :hasta
 		        AND g.usuarioId = :usuarioId
 		""")
 	boolean existePagoActivoEnPeriodo(
-			@Param("gastoRecurrenteId") Long confGastoRecurrenteId,
+			@Param("confGastoRecurrenteId") Long confGastoRecurrenteId,
 			@Param("desde") LocalDateTime desde,
 			@Param("hasta") LocalDateTime hasta,
 			@Param("usuarioId") Long usuarioId
@@ -48,7 +48,7 @@ public interface GastoRepositoryJPA extends JpaRepository<GastoEntityJPA, Long>{
 	int eliminar(
 			@Param("gastoId") Long gastoId,
 			@Param("usuarioId") Long usuarioId,
-			@Param("estado") EstadoConf estado
+			@Param("estado") EstadoMovimiento estado
 			);
 
 	// ---------------------------------------

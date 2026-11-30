@@ -10,7 +10,7 @@ import com.finanzas.app.gastos.gastos.domain.Gasto;
 import com.finanzas.app.gastos.gastos.domain.GastoRepository;
 import com.finanzas.app.gastos.gastos.infrastructure.GastoEntityJPA;
 import com.finanzas.app.gastos.gastos.infrastructure.GastoMapper;
-import com.finanzas.app.gastos.recurrentes.domain.EstadoConf;
+import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
 
 import lombok.RequiredArgsConstructor;
 
@@ -36,7 +36,7 @@ public class GastoRepositoryImpl implements GastoRepository{
 
 	@Override
 	public int eliminar(Long gastoId, Long usuarioId) {
-		return jpaRepository.eliminar(gastoId, usuarioId, EstadoConf.ACTIVA);		
+		return jpaRepository.eliminar(gastoId, usuarioId, EstadoMovimiento.ACTIVO);		
 	}
 	
 	@Override

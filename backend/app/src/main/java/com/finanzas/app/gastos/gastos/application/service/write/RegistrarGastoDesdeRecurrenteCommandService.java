@@ -15,6 +15,7 @@ import com.finanzas.app.gastos.gastos.presentation.dto.GastoResponse;
 import com.finanzas.app.gastos.gastos.domain.GastoRepository;
 import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteApplication;
 import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteData;
+import com.finanzas.app.gastos.recurrentes.domain.EstadoConf;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.Frecuencia;
 import com.finanzas.app.shared.exception.exceptionImpl.ConflictException;
@@ -55,32 +56,33 @@ public class RegistrarGastoDesdeRecurrenteCommandService {
     	ConfGastoRecurrenteData confGastoRecurrente = confGastoRecurrenteApplication
     			.obtenerDatos(confGastoRecurrenteId, usuarioId);
 
-    	if(confGastoRecurrente.estado().name() == "INACTIVA") {
+    	if(confGastoRecurrente.estado() == EstadoConf.INACTIVA) {
     		throw new ConflictException(
             		"No se puede operar sobre una recurrencia inactiva");
     	}
 
     	// Verificar existencia de categoria
-    	categoriaApplication.existePorId(confGastoRecurrente.id(), usuarioId);
+    	categoriaApplication.existePorId(confGastoRecurrente.categoriaGastoId().value(), usuarioId);
 
-    	// Comprobar si ya existe un gasto para el periodo
-    	LocalDate fechaAhora = LocalDate.now();
+    	// Comprobar si ya existe un gasto para la fecha seleccionada de pago
+    	LocalDate fechaSeleccionada = fechaPagoRecurrente.toLocalDate();
     	LocalDateTime fechaInicio;
     	LocalDateTime fechaFin;
     	Frecuencia frecuencia = confGastoRecurrente.frecuencia();
     	
     	switch (frecuencia) {
 	    	case MENSUAL -> {
-	    		fechaInicio = fechaAhora.withDayOfMonth(1).atStartOfDay();
-	    		fechaFin = fechaAhora.withDayOfMonth(1).plusMonths(1).atStartOfDay();
+	    		fechaInicio = fechaSeleccionada.withDayOfMonth(1).atStartOfDay();
+	    		fechaFin = fechaSeleccionada.withDayOfMonth(1).plusMonths(1).atStartOfDay();
 	    	}
 	    	case ANUAL -> {
-	    		fechaInicio = fechaAhora.withDayOfYear(1).atStartOfDay();
-	    		fechaFin = fechaAhora.withDayOfYear(1).plusYears(1).atStartOfDay();
+	    		fechaInicio = fechaSeleccionada.withDayOfYear(1).atStartOfDay();
+	    		fechaFin = fechaSeleccionada.withDayOfYear(1).plusYears(1).atStartOfDay();
 	    	}
 	    	default -> { throw ValidationException.of("Frecuencia invalida"); }
     	}
 
+    	// Comprobar si ya existe un pago activo en ese período
     	boolean existePago = gastoRepository.existePagoActivoEnPeriodo(
     			confGastoRecurrente.id(),
     		    fechaInicio,
@@ -89,7 +91,7 @@ public class RegistrarGastoDesdeRecurrenteCommandService {
     	);
 
     	if (existePago) throw new ConflictException(
-    		    "El gasto ya fue registrado para este período"
+    		    "El gasto ya fue registrado para la fecha seleccionada"
     	);
     	
     	// --------------------------------------

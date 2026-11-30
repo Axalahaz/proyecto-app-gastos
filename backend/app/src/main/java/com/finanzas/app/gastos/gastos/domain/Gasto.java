@@ -133,7 +133,8 @@ public class Gasto {
     public void editar(
     		CategoriaId categoriaGastoId, 
     		Money nuevoImporte, 
-    		Descripcion nuevaDescripcion
+    		Descripcion nuevaDescripcion,
+    		Fecha fechaModificacion
     	) {
     	
     	validarEstadoActivo();
@@ -141,10 +142,12 @@ public class Gasto {
     	if(categoriaGastoId != null) actualizarCategoria(categoriaGastoId);
     	if(nuevoImporte != null) actualizarMonto(nuevoImporte);
     	if(nuevaDescripcion != null) actualizarDescripcion(nuevaDescripcion);
+    	
+    	this.fechaModificacion = fechaModificacion;
     }
     
     //*
-    private void actualizarCategoria(CategoriaId categoriaGastoId) {
+     void actualizarCategoria(CategoriaId categoriaGastoId) {
     	if (this.categoriaGastoId.equals(categoriaGastoId)) {
             return;
         }
@@ -155,16 +158,24 @@ public class Gasto {
     	this.importe = importe;
     }
     
-    protected void actualizarDescripcion(Descripcion descripcion) {
-        this.descripcion = descripcion;
+    protected void actualizarDescripcion(Descripcion nuevaDescripcion) {
+    	if (this.descripcion.equals(nuevaDescripcion)) {
+			return;
+		}
+    	this.descripcion = nuevaDescripcion;
     }
     
     // ----------------------------------------------------
     // RECURRENTE
     
-    public void asociarAGastoRecurrente(Long nuevoConfGastoRecurrenteId) {
+    public void asociarAGastoRecurrente(
+    		Long nuevoConfGastoRecurrenteId,
+    		Fecha modificacionPago
+    		) {
     	validarNoAsociadoConfGastoRecurrente();
     	this.confGastoRecurrenteId = nuevoConfGastoRecurrenteId;
+    	this.fechaModificacion = modificacionPago;
+    	this.fechaPagoRecurrente = modificacionPago;
     }
     
     public boolean esRecurrente() {

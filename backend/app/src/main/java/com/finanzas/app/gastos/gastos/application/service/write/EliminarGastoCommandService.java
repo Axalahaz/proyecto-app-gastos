@@ -29,7 +29,7 @@ public class EliminarGastoCommandService {
     
     private final UsuarioAutenticado usuarioAutenticado;
 
-    public void ejecutar(Long gastoId) {
+    public void ejecutar(Long gastoId) { // Dio error 500 postmam
 
     	Long usuarioId = usuarioAutenticado.obtenerId();
     	

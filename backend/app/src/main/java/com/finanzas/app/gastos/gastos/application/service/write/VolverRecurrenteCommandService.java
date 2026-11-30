@@ -1,5 +1,7 @@
 package com.finanzas.app.gastos.gastos.application.service.write;
 
+import java.time.LocalDateTime;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,6 +13,7 @@ import com.finanzas.app.gastos.gastos.presentation.dto.GastoResponse;
 import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteApplication;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.Frecuencia;
+import com.finanzas.app.shared.domain.vo.Fecha;
 import com.finanzas.app.shared.exception.exceptionImpl.ConflictException;
 
 import lombok.RequiredArgsConstructor;
@@ -48,6 +51,7 @@ public class VolverRecurrenteCommandService {
         // Verifica duplicados
         boolean existe = confGastoRecurrenteApplication.existePorDescripcion(
 		    gasto.getDescripcion().value(),
+		    null,
 		    usuarioId
 		);
 		
@@ -64,8 +68,10 @@ public class VolverRecurrenteCommandService {
      		    diaVencimiento,
     		   	mesVencimiento
         );
+        
+        Fecha modificacionPago = new Fecha(LocalDateTime.now());
 
-        gasto.asociarAGastoRecurrente(confGastoRecurrenteId);
+        gasto.asociarAGastoRecurrente(confGastoRecurrenteId, modificacionPago);
 
         Gasto actualizado = gastoRepository.guardar(gasto);
 
