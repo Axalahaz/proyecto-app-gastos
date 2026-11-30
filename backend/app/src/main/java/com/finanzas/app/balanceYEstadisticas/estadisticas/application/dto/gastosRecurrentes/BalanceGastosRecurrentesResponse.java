@@ -1,22 +1,18 @@
-package com.finanzas.app.balance.application.dto.gasto;
+package com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-@Getter
-@AllArgsConstructor
-public class BalanceGastosRecurrentesResponse  {
+public record BalanceGastosRecurrentesResponse  (
 	
-	private BigDecimal total;
-	private List<GastoRecurrentesPagosDto> porPagos;
+	String periodo,
+    LocalDateTime fechaInicio,
+    LocalDateTime fechaFin,
+    long cantidadActivos,
+    BigDecimal totalActivos,
+    long cantidadAnulados,
+    BigDecimal totalAnulados,
+	List<GastoRecurrentesPagosDto> porPagos
 	
-	// ---------------------------------
-	// OF
-	
-	public static BalanceGastosRecurrentesResponse of(BigDecimal total, List<GastoRecurrentesPagosDto> porPagos) {
-		return new BalanceGastosRecurrentesResponse (total, porPagos);
-	}
-}
+) {}

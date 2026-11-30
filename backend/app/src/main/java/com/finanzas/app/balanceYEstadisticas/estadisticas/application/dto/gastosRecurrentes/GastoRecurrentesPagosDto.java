@@ -1,23 +1,4 @@
-package com.finanzas.app.balance.application.dto.gasto;
+n 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
 
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
-
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-@Getter
-@AllArgsConstructor
-public class GastoRecurrentesPagosDto {
-	private String descripcion;
-	private BigDecimal total;
-	private String nombre;
-	private LocalDateTime fechaCreacion;
-	
-	// ---------------------------------
-	// OF
-	
-	public static GastoRecurrentesPagosDto of(String descripcion, BigDecimal total, String nombre, LocalDateTime fechaCreacion) {
-		return new GastoRecurrentesPagosDto(descripcion, total, nombre, fechaCreacion);
-	}
-}
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-11-30 12:16:01.362
+!MESSAGE Direct modification of testCompileSourceRoots through clear() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an is

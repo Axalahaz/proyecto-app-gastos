@@ -1,20 +1,9 @@
-package com.finanzas.app.balance.application.dto.gasto;
+package com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos;
 
 import java.math.BigDecimal;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-@Getter
-@AllArgsConstructor
-public class GastoTotalPorCategoriaDto {
-	private String categoria;
-	private BigDecimal total;
-	
-	// ---------------------------------
-	// OF
-	
-	public static GastoTotalPorCategoriaDto of(String categoria, BigDecimal total) {
-		return new GastoTotalPorCategoriaDto(categoria, total);
-	}
-}
+public record GastoTotalPorCategoriaDto (
+		Long id,
+		String categoria,
+		BigDecimal totalActivos
+) {}
