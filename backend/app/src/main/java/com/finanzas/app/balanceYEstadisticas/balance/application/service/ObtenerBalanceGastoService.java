@@ -10,6 +10,7 @@ import com.finanzas.app.balanceYEstadisticas.balance.application.dto.gasto.Balan
 import com.finanzas.app.balanceYEstadisticas.balance.application.dto.gasto.GastoResumenDto;
 import com.finanzas.app.balanceYEstadisticas.balance.domain.BalanceGastoQueryRepository;
 import com.finanzas.app.balanceYEstadisticas.shared.FiltroTipoPeriodo;
+import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
 import com.finanzas.app.shared.exception.exceptionImpl.ValidationException;
 
@@ -28,6 +29,8 @@ import lombok.RequiredArgsConstructor;
 public class ObtenerBalanceGastoService {
 
     private final BalanceGastoQueryRepository repository;
+    
+    private final UsuarioAutenticado usuarioAutenticado;
 
     public BalanceGastosResponse ejecutar(
     		FiltroTipoPeriodo filtroFecha,
@@ -36,6 +39,8 @@ public class ObtenerBalanceGastoService {
     		LocalDate fechaHasta
     		) {
 
+    	Long usuarioId = usuarioAutenticado.obtenerId();
+    	
         LocalDateTime fechaInicio;
         LocalDateTime fechaFin;
         
@@ -59,8 +64,8 @@ public class ObtenerBalanceGastoService {
 			default -> { throw ValidationException.of("Filtro de tipo de fecha invalido"); }
 		}
         
-        GastoResumenDto resumenActivos = repository.obtenerResumenGasto(fechaInicio, fechaFin, EstadoMovimiento.ACTIVO);
-        GastoResumenDto resumenAnulados = repository.obtenerResumenGasto(fechaInicio, fechaFin, EstadoMovimiento.ANULADO);
+        GastoResumenDto resumenActivos = repository.obtenerResumenGasto(usuarioId, fechaInicio, fechaFin, EstadoMovimiento.ACTIVO);
+        GastoResumenDto resumenAnulados = repository.obtenerResumenGasto(usuarioId, fechaInicio, fechaFin, EstadoMovimiento.ANULADO);
         
         return new BalanceGastosResponse(
         		filtroFecha.name(),

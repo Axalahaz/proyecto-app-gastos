@@ -1,9 +1,36 @@
-gsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+package com.finanzas.app.balanceYEstadisticas.balance.infrastructure;
 
-!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-11-30 13:53:36.522
-!MESSAGE Direct modification of testCompileSourceRoots through clear() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
-!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-11-30 13:53:36.523
-!MESSAGE Direct modification of testCompileSourceRoots through add() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+import org.springframework.stereotype.Repository;
 
-!ENTRY org.eclipse.m2e.l
+import com.finanzas.app.balanceYEstadisticas.balance.application.dto.gasto.GastoResumenDto;
+import com.finanzas.app.balanceYEstadisticas.balance.domain.BalanceGastoQueryRepository;
+import com.finanzas.app.gastos.gastos.infrastructure.respository.GastoQueryRepositoryJPA;
+import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
+
+import lombok.RequiredArgsConstructor;
+
+@Repository
+@RequiredArgsConstructor
+public class BalanceGastoQueryRepositoryImpl implements BalanceGastoQueryRepository {
+
+    private final GastoQueryRepositoryJPA gastoJPA;
+
+    @Override
+    public GastoResumenDto obtenerResumenGasto(
+    		Long usuarioId, 
+    		LocalDateTime fechaInicio, 
+    		LocalDateTime fechaFin, 
+    		EstadoMovimiento filtroEstadoMov
+    		) {
+    	
+    	Object[] resumenGasto = gastoJPA.obtenerResumenGasto(usuarioId, fechaInicio, fechaFin, filtroEstadoMov.name());
+    	
+        return new GastoResumenDto(
+        		(Long) resumenGasto[0],
+        		(BigDecimal) resumenGasto[1]
+        	);
+    }
+}

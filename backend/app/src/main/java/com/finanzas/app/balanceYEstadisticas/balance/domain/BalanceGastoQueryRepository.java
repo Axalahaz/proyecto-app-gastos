@@ -13,6 +13,7 @@ public interface BalanceGastoQueryRepository {
 	// TOTAL GASTOS POR PERIODO (Activos e anulados)
 	
 	GastoResumenDto obtenerResumenGasto(
+			Long usuarioId,
 			LocalDateTime fechaInicio, 
 			LocalDateTime fechaFin,
 			EstadoMovimiento filtroEstadoMov);
