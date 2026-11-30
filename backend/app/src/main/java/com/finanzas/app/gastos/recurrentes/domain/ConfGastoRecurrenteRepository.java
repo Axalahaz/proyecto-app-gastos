@@ -15,7 +15,7 @@ public interface ConfGastoRecurrenteRepository {
     
     List<ConfGastoRecurrente> listarTodos(Long usuarioId);
 
-    boolean existePorDescripcion(String descripcion, Long usuarioId);
+    boolean existePorDescripcion(String descripcion, Long confGastoRecurrenteId, Long usuarioId);
     
     boolean existePorId(Long confGastoRecurrenteId, Long usuarioId);
 

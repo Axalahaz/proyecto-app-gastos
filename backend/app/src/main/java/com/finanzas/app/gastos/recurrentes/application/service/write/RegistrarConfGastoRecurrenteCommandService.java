@@ -45,7 +45,7 @@ public class RegistrarConfGastoRecurrenteCommandService {
     	categoriaGastoApplication.existePorId(categoriaGastoId, usuarioId);
 
         // Verifica la existencia de duplicados      
-    	confGastoRecurrenteApplicationQuery.existePorDescripcion(descripcion, usuarioId);
+    	confGastoRecurrenteApplicationQuery.existePorDescripcion(descripcion, null, usuarioId);
         
         ConfGastoRecurrente confGastoRecurrente = confGastoRecurrenteFactory.crear(
         		usuarioId,

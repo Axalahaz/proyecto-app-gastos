@@ -9,6 +9,7 @@ import com.finanzas.app.gastos.recurrentes.application.ConfGastoRecurrenteApplic
 import com.finanzas.app.gastos.recurrentes.application.ConfGastoRecurrenteApplicationQuery;
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrente;
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrenteRepository;
+import com.finanzas.app.gastos.recurrentes.domain.PeriodicidadVO;
 import com.finanzas.app.gastos.recurrentes.presentation.dto.ConfGastoRecurrenteResponse;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.Frecuencia;
@@ -39,11 +40,16 @@ public class EditarConfGastoRecurrenteConPeriodicidadCommandService {
         ConfGastoRecurrente confGastoRecurrente = confGastoRecurrenteApplicationQuery
         		.obtenerPorId(gastoRecurrenteId, usuarioId);
   
-        // Se modifica segun los argumentos recibidos
+        // -----------------
+        PeriodicidadVO periodicidadVO = new PeriodicidadVO(
+        		nuevaFrecuencia, 
+        		nuevoDiaVencimiento, 
+        		nuevoMesVencimiento
+        		);
+        // -----------------
+        
         confGastoRecurrente.modificarPeriodicidad(
-        		nuevaFrecuencia,
-    			nuevoDiaVencimiento,
-    			nuevoMesVencimiento,
+        		periodicidadVO,
     			new Fecha(LocalDateTime.now())
         );
 

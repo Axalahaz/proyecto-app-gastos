@@ -54,9 +54,11 @@ public interface ConfGastoRecurrenteRepositoryJPA extends JpaRepository<ConfGast
 		    FROM ConfGastoRecurrenteEntityJPA cgr
 		    WHERE cgr.descripcion = :descripcion
 		      AND cgr.usuarioId = :usuarioId
+		      AND (:confGastoRecurrenteId IS NULL OR cgr.id <> :confGastoRecurrenteId)
 		    """)
 	boolean existePorDescripcion(
 			@Param("descripcion") String descripcion,
+			@Param("confGastoRecurrenteId") Long confGastoRecurrenteId,
 		    @Param("usuarioId") Long usuarioId
 		);
 	

@@ -17,7 +17,6 @@ public class ConfGastoRecurrenteApplicationMapper {
     	
     	return new ConfGastoRecurrenteResponse(
     			gastoRecurrente.getId(), 
-    			gastoRecurrente.getUsuarioId().value(), 
     			gastoRecurrente.getDescripcion().value(),
     			gastoRecurrente.getCategoriaGastoId().value(), 
     			gastoRecurrente.getPeriodicidad().getFrecuencia().toString(),

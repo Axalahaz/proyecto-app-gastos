@@ -26,9 +26,10 @@ public class ConfGastoRecurrenteApplicationService implements ConfGastoRecurrent
     @Transactional(readOnly = true)
     public boolean existePorDescripcion(
         String descripcion,
+        Long confGastoRecurrenteId,
         Long usuarioId
     ) {
-        return repository.existePorDescripcion(descripcion, usuarioId);
+        return repository.existePorDescripcion(descripcion, confGastoRecurrenteId, usuarioId);
     }
 
     @Override

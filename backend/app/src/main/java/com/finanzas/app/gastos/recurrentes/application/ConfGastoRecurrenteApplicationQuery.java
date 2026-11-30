@@ -30,8 +30,8 @@ public class ConfGastoRecurrenteApplicationQuery {
         }    
     }
 
-    public void existePorDescripcion(String descripcion, Long usuarioId) {
-    	if (confGastoRecurrenteRepository.existePorDescripcion(descripcion, usuarioId)) {
+    public void existePorDescripcion(String descripcion, Long gastoRecurrenteId, Long usuarioId) {
+    	if (confGastoRecurrenteRepository.existePorDescripcion(descripcion, gastoRecurrenteId, usuarioId)) {
         	throw new ConflictException("Ya existe una configuracion con ese nombre");
         }  
     }

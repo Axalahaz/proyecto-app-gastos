@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 
 public record ConfGastoRecurrenteResponse(
     Long id,
-    Long usuarioId,
     String descripcion,
     Long categoriaGastoId,
     String frecuencia,

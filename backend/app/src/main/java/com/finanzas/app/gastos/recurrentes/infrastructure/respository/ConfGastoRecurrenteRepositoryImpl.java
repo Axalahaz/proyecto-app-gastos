@@ -41,8 +41,8 @@ public class ConfGastoRecurrenteRepositoryImpl implements ConfGastoRecurrenteRep
 	}
 
 	@Override
-	public boolean existePorDescripcion(String descripcion, Long usuarioId) {
-		return jpaRepository.existePorDescripcion(descripcion, usuarioId);
+	public boolean existePorDescripcion(String descripcion, Long confGastoRecurrenteId, Long usuarioId) {
+		return jpaRepository.existePorDescripcion(descripcion, confGastoRecurrenteId, usuarioId);
 	}
 	
 	@Override

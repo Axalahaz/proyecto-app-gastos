@@ -68,7 +68,8 @@ public class ConfGastoRecurrenteController {
 		
 		ConfGastoRecurrenteResponse response = editarConfGastoRecurrenteBasicoService.ejecutar(
 				gastoRecurrenteId,
-				request.descripcion()
+				request.descripcion(),
+				request.categoriaGastoId()
 				);
 		
 		return ResponseEntity.ok(response);

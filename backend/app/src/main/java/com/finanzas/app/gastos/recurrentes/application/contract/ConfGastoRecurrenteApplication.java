@@ -11,6 +11,7 @@ public interface ConfGastoRecurrenteApplication {
 	// Comunicacion para comprobar que no haya duplicados
 	boolean existePorDescripcion(
 		String descripcion,
+		Long confGastoRecurrenteId,
 		Long usuarioId
 	);
 

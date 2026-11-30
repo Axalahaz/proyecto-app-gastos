@@ -112,6 +112,16 @@ public class ConfGastoRecurrente {
     // **********************************************************************************************
     
     // ----------------------------------------------------
+    // FRECUENCIA
+    public boolean esAnual() {
+        return this.periodicidad.getFrecuencia() == Frecuencia.ANUAL;
+    }
+
+    public boolean esMensual() {
+        return this.periodicidad.getFrecuencia() == Frecuencia.MENSUAL;
+    }
+
+    // ----------------------------------------------------
     // ESTADO RECURRENCIA
     
     public void desactivar(Fecha fechaModificacion) {
@@ -134,61 +144,44 @@ public class ConfGastoRecurrente {
     // MODIFICAR PERIOCIDAD
     
     public void modificarPeriodicidad(
-    		Frecuencia nuevaFrecuencia,
-    		Integer nuevoDiaVencimiento,
-            Integer nuevoMesVencimiento,
+    		PeriodicidadVO periodicidadVO,
             Fecha ahora
         ) {
     	validarConfRecurrenciaEstaActiva();
-    	this.periodicidad = calcularNuevaPeriodicidad(
-    			nuevaFrecuencia,
-    			nuevoDiaVencimiento,
-    			nuevoMesVencimiento
-    			);
+    	
+    	this.periodicidad = periodicidadVO;
     	this.fechaModificacion = ahora;
     }
     
     // ----------------------------------------------------
     // EDITAR
 
-    public void editarDescripcion(Descripcion nuevaDescripcion, Fecha ahora) {
+    public void editarDescripcion(
+    		CategoriaId categoriaGastoId, 
+    		Descripcion nuevaDescripcion,
+    		Fecha ahora
+    		) {
 
     	validarConfRecurrenciaEstaActiva();
-		if (this.descripcion.equals(nuevaDescripcion)) {
-			return;
-		}
-		
-		this.descripcion = nuevaDescripcion;
+    	if(categoriaGastoId != null) actualizarCategoria(categoriaGastoId);
+    	if(nuevaDescripcion != null) actualizarDescripcion(nuevaDescripcion);
+
 		this.fechaModificacion = ahora;
     }
 
-    // ----------------------------------------------------
-    // ACTUALIZAR ATRIBUTOS PERIODICIDAD
-
-    private PeriodicidadVO calcularNuevaPeriodicidad(
-            Frecuencia nuevaFrecuencia,
-            Integer nuevoDia,
-            Integer nuevoMes
-    ) {
-
-        Frecuencia frecuenciaFinal =
-                nuevaFrecuencia != null
-                        ? nuevaFrecuencia
-                        : this.periodicidad.getFrecuencia();
-
-        Integer diaFinal =
-                nuevoDia != null
-                        ? nuevoDia
-                        : this.periodicidad.getDiaVencimiento();
-
-        Integer mesFinal =
-                frecuenciaFinal == Frecuencia.ANUAL
-                        ? (nuevoMes != null
-                            ? nuevoMes
-                            : this.periodicidad.getMesVencimiento())
-                        : null;
-
-        return new PeriodicidadVO(frecuenciaFinal, diaFinal, mesFinal);
+    //*
+    private void actualizarCategoria(CategoriaId categoriaGastoId) {
+    	if (this.categoriaGastoId.equals(categoriaGastoId)) {
+            return;
+        }
+        this.categoriaGastoId = categoriaGastoId;
+    }
+    
+    private void actualizarDescripcion(Descripcion nuevaDescripcion) {
+    	if (this.descripcion.equals(nuevaDescripcion)) {
+			return;
+		}
+        this.descripcion = nuevaDescripcion;
     }
 
     // ----------------------------------------------------
