@@ -9,6 +9,8 @@ import org.springframework.data.repository.NoRepositoryBean;
 import org.springframework.data.repository.query.Param;
 
 import com.finanzas.app.gastos.gastos.infrastructure.GastoEntityJPA;
+import com.finanzas.app.gastos.recurrentes.domain.EstadoConf;
+import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
 
 // READ MODEL / REPORTING
 
@@ -34,7 +36,7 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 			@Param("usuarioId") Long usuarioId,
 			@Param("fechaInicio") LocalDateTime fechaInicio,
 			@Param("fechafin") LocalDateTime fechafin,
-			@Param("filtroEstadoMov") String filtroEstadoMov);
+			@Param("filtroEstadoMov") EstadoMovimiento filtroEstadoMov);
 	
 	
 	// ********************************
@@ -59,82 +61,55 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 			@Param("usuarioId") Long usuarioId,
 			@Param("fechaInicio") LocalDateTime fechaInicio,
 		    @Param("fechafin") LocalDateTime fechafin,
-		    @Param("filtroEstadoMov") String filtroEstadoMov);
+		    @Param("filtroEstadoMov") EstadoMovimiento filtroEstadoMov);
 		
 	
-	// EVOLUCION DE GASTOS
+	// LISTA GASTOS
 	
-	@Query(value = """
-		    SELECT
-		    	g.id, 
-		        DATE_TRUNC(:agrupacion, g.fechaCreacion) AS fecha,
-		        COALESCE(SUM(g.monto), 0) AS total
+	@Query("""
+		    SELECT g.id, g.descripcion, g.fechaCreacion, g.monto
 		    FROM GastoEntityJPA g
 		    WHERE g.usuarioId = :usuarioId 
 		    	AND g.estado = :filtroEstadoMov
 		    	AND g.fechaCreacion >= :fechaInicio
 		    	AND g.fechaCreacion < :fechaFin
-		    GROUP BY DATE_TRUNC(:agrupacion, g.fechaCreacion)
-		    ORDER BY fecha ASC
-		    """, nativeQuery = true)
-	List<Object[]> consultarEvolucionGastos(
+		    ORDER BY g.fechaCreacion ASC
+		    """)
+	List<Object[]> obtenerGastosPorPeriodo(
 		@Param("usuarioId") Long usuarioId,
 	    @Param("fechaInicio") LocalDateTime fechaInicio,
 	    @Param("fechaFin") LocalDateTime fechaFin,
-	    @Param("agrupacion") String agrupacion,
-	    @Param("filtroEstadoMov") String filtroEstadoMov);
+	    @Param("filtroEstadoMov") EstadoMovimiento filtroEstadoMov
+	    );
 	
 
 	// ---------------------------------------------------------------
-	// TOTAL PAGOS RECURRENTES POR FECHA
+	// LISTA GASTOS PAGOS RECURRENTES
 	
 	@Query("""
-			SELECT COUNT(g), COALESCE(SUM(g.monto), 0)
+			SELECT
+			    g.confGastoRecurrente.id,
+	            cgr.descripcion,
+	            g.fechaCreacion,
+	            g.monto
 			FROM GastoEntityJPA g
-			JOIN ConfGastoRecurrenteEntityJPA cgr
-		        ON cgr.id = g.confGastoRecurrenteId
-			WHERE g.usuarioId = :usuarioId  
-				AND g.estado = :filtroEstadoMov
+			INNER JOIN ConfGastoRecurrenteEntityJPA cgr
+			    ON cgr.id = g.confGastoRecurrenteId
+			WHERE g.usuarioId = :usuarioId 
+				AND cgr.usuarioId = :usuarioId 
 				AND g.confGastoRecurrenteId IS NOT NULL
+				AND g.estado = :filtroEstadoMov
 				AND g.fechaCreacion >= :fechaInicio
-				AND g.fechaCreacion < :fechafin
-				AND cgr.estado IN :estadosRecurrente
+				AND g.fechaCreacion < :fechaFin
+				AND cgr.estado = :estadoRecurrente
+			ORDER BY fecha ASC;
 			""")
-	Object[] obtenerResumenPagos(
+	List<Object[]> obtenerEvolucionGastosRecurrentes(
 			@Param("usuarioId") Long usuarioId,
 			@Param("fechaInicio") LocalDateTime fechaInicio,
 			@Param("fechafin") LocalDateTime fechafin,
-			@Param("filtroEstadoMov") String filtroEstadoMov,
-			@Param("estadosRecurrente") List<String> estadosRecurrente
+			@Param("filtroEstadoMov") EstadoMovimiento filtroEstadoMov,
+			@Param("estadoRecurrente") EstadoConf estadoRecurrente
 			);
-	
-	// ---------------------------------------------------------------
-	// DETALLE DE PAGOS RECURRENTES
-	
-	@Query("""
-		    SELECT g.descripcion, g.monto, c.nombre, g.fechaCreacion
-		    FROM GastoEntityJPA g
-		    JOIN CategoriaGastoEntityJPA c
-		        ON c.id = g.categoriaGastoId
-		    JOIN ConfGastoRecurrenteEntityJPA cgr
-		        ON gr.id = g.confGastoRecurrenteId
-		    WHERE g.usuarioId = :usuarioId 
-			    AND g.estado IN :estadosMovimiento
-			    AND g.confGastoRecurrenteId IS NOT NULL
-			    AND g.fechaCreacion >= :fechaInicio
-				AND g.fechaCreacion < :fechafin
-				AND cgr.estado IN :estadosRecurrente
-			ORDER BY 
-				g.fechaCreacion DESC
-		""")
-	List<Object[]> obtenerDetallePagosRealizados(
-			@Param("usuarioId") Long usuarioId,
-			@Param("fechaInicio") LocalDateTime fechaInicio,
-			@Param("fechafin") LocalDateTime fechafin,
-			@Param("estadosMovimiento") List<String> estadosMovimiento,
-			@Param("estadosRecurrente") List<String> estadosRecurrente
-			);
-	
-
 	
 }
