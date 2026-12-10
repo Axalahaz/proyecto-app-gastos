@@ -10,14 +10,17 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.GeneradorPeriodosEvolucion;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.GeneradorPeriodosCalendarioCompleto;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.NormalizarFecha;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.ResolverPeriodo;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.AgrupacionEvolucion;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.EvolucionFinancieraDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.EvolucionFinancieraResponse;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.PeriodoDto;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoMovimientoEvolucionDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.EstadisticasGastoQueryRepository;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.dto.GastoEvolucionDto;
 import com.finanzas.app.balanceYEstadisticas.shared.FiltroTipoPeriodo;
-import com.finanzas.app.shared.exception.exceptionImpl.ValidationException;
+import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 
 import lombok.RequiredArgsConstructor;
 
@@ -28,7 +31,11 @@ public class ObtenerEvolucionFinancieraService {
 
     private final EstadisticasGastoQueryRepository repository;
     
-    private final GeneradorPeriodosEvolucion generadorPeriodosEvolucion;
+    private final ResolverPeriodo resolverPeriodo;
+    private final GeneradorPeriodosCalendarioCompleto generadorPeriodosCalendarioCompleto;
+    private final NormalizarFecha normalizarFecha;
+    
+    private final UsuarioAutenticado usuarioAutenticado;
 
     public EvolucionFinancieraResponse ejecutar(
     		FiltroTipoPeriodo filtroPeriodo,
@@ -37,48 +44,41 @@ public class ObtenerEvolucionFinancieraService {
     		LocalDate fechaHasta
     		) {
 
-    	validarFiltro(filtroPeriodo, fecha, fechaDesde, fechaHasta);
+    	Long usuarioId = usuarioAutenticado.obtenerId();
     	
-        LocalDateTime fechaInicio;
-        LocalDateTime fechaFin;
-        AgrupacionEvolucion agrupacion;
+    	// Se resuelve y valida el periodo
+    	PeriodoDto periodo = resolverPeriodo.resolver(
+    			filtroPeriodo,
+	            fecha,
+	            fechaDesde,
+	            fechaHasta
+	        );
+    	
+    	// se toman solo activos
+        List<GastoMovimientoEvolucionDto> listaGastos =
+                repository.obtenerGastosMovimientoEvolucion(
+                		usuarioId, 
+                		periodo.fechaInicio(), 
+                		periodo.fechaFin()
+                		);
+       
+        // Se completa fechas faltantes del periodo
+        List<LocalDateTime> periodos = generadorPeriodosCalendarioCompleto.generar(
+        		periodo.fechaInicio(), 
+        		periodo.fechaFin(), 
+        		periodo.agrupacion()
+        		);
         
-        switch (filtroPeriodo) {
-			case DIARIO -> {
-				fechaInicio = fecha.atStartOfDay(); // 2026-06-03T00:00:00
-				fechaFin = fecha.plusDays(1).atStartOfDay(); // 2026-06-04T00:00:00
-				agrupacion = AgrupacionEvolucion.HORA;
-			}
-			case MENSUAL -> {
-				fechaInicio = fecha.withDayOfMonth(1).atStartOfDay();
-				fechaFin = fecha.withDayOfMonth(1).plusMonths(1).atStartOfDay();
-				agrupacion = AgrupacionEvolucion.DIA;
-			}
-			case ANUAL -> {
-				fechaInicio = fecha.withDayOfYear(1).atStartOfDay();
-				fechaFin = fecha.withDayOfYear(1).plusYears(1).atStartOfDay();
-				agrupacion = AgrupacionEvolucion.MES;
-			}
-			case PERSONALIZADO -> {
-				fechaInicio = fechaDesde.atStartOfDay();
-			    fechaFin = fechaHasta.plusDays(1).atStartOfDay();
-			    agrupacion = AgrupacionEvolucion.HORA;
-			}
-			default -> { throw ValidationException.of("Filtro de tipo de fecha invalido"); }
-		}
-        
-        // Solo activos
-        List<GastoEvolucionDto> listaGastos =
-                repository.obtenerEvolucionGastos(fechaInicio, fechaFin, agrupacion);
-        
-        List<LocalDateTime> periodos = generadorPeriodosEvolucion.generar(fechaInicio, fechaFin, agrupacion);
-        
-        List<EvolucionFinancieraDto> listaCompleta = completarEvolucion(periodos, listaGastos);
+        List<EvolucionFinancieraDto> listaCompleta = completarEvolucion(
+        		periodos, 
+        		listaGastos, 
+        		periodo.agrupacion()
+        		);
         
         return new EvolucionFinancieraResponse(
         		filtroPeriodo.name(),
-        		fechaInicio,
-        		fechaFin,
+        		periodo.fechaInicio(),
+        		periodo.fechaFin(),
         		listaCompleta
         );
     }
@@ -86,13 +86,18 @@ public class ObtenerEvolucionFinancieraService {
     // ------------------------------------------------------------------------
     private List<EvolucionFinancieraDto> completarEvolucion(
             List<LocalDateTime> periodos,
-            List<GastoEvolucionDto> gastos
+            List<GastoMovimientoEvolucionDto> gastos,
+            AgrupacionEvolucion agrupacion
             ) {
 
         Map<LocalDateTime, BigDecimal> gastosPorPeriodo = gastos.stream()
-            .collect(Collectors.toMap(
-                GastoEvolucionDto::fecha,
-                GastoEvolucionDto::total
+            .collect(Collectors.groupingBy(
+                gasto -> normalizarFecha.normalizar(gasto.fechaCreacion(), agrupacion),
+                Collectors.reducing(
+                    BigDecimal.ZERO,
+                    GastoMovimientoEvolucionDto::monto,
+                    BigDecimal::add
+                )
             ));
 
         return periodos.stream()
@@ -104,36 +109,4 @@ public class ObtenerEvolucionFinancieraService {
             .toList();
     }
     
-    private void validarFiltro(
-            FiltroTipoPeriodo tipoPeriodo,
-            LocalDate fecha,
-            LocalDate fechaDesde,
-            LocalDate fechaHasta) {
-
-        if (tipoPeriodo == null) {
-            throw new IllegalArgumentException(
-                "El tipo de período es obligatorio"
-            );
-        }
-
-        if (tipoPeriodo == FiltroTipoPeriodo.PERSONALIZADO) {
-
-            if (fechaDesde == null || fechaHasta == null) {
-                throw new IllegalArgumentException(
-                    "Las fechas desde y hasta son obligatorias"
-                );
-            }
-
-            if (fechaDesde.isAfter(fechaHasta)) {
-                throw new IllegalArgumentException(
-                    "La fecha desde no puede ser posterior a la fecha hasta"
-                );
-            }
-
-        } else if (fecha == null) {
-            throw new IllegalArgumentException(
-                "La fecha de referencia es obligatoria"
-            );
-        }
-    }
 }

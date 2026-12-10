@@ -3,11 +3,9 @@ package com.finanzas.app.balanceYEstadisticas.estadisticas.domain;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.AgrupacionEvolucion;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoMovimientoEvolucionDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoTotalPorCategoriaDto;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrenteResumenDto;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.dto.GastoEvolucionDto;
-import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentePagoDto;
 
 // READ MODEL
 
@@ -17,37 +15,26 @@ public interface EstadisticasGastoQueryRepository {
 	// TOTAL GASTOS POR CATEGORIA (activos)
 	
 	List<GastoTotalPorCategoriaDto> obtenerTotalPorCategoria(
+			Long usuarioId,
 			LocalDateTime fechaInicio, 
 			LocalDateTime fechaFin);
 	
 	// ---------------------------------------------------------------
-	// EVOLUCION GASTOS (activos)
+	// LISTA GASTOS (activos)
 	
-	List<GastoEvolucionDto> obtenerEvolucionGastos(
+	List<GastoMovimientoEvolucionDto> obtenerGastosMovimientoEvolucion(
+			Long usuarioId,
 	        LocalDateTime fechaInicio,
-	        LocalDateTime fechaFin,
-	        AgrupacionEvolucion agrupacion
-	    );
+	        LocalDateTime fechaFin
+	        );
 
-	
-	
-	
-	
-	
-	
 	// ---------------------------------------------------------------
-	// TOTAL PAGOS POR FECHA 
+	// LISTA PAGOS RECURRENTES (activos)
 	
-	GastoRecurrenteResumenDto obtenerResumenPagos(
-			LocalDateTime fechaInicio, 
-			LocalDateTime fechaFin, 
-			String filtroEstadoMov);
-	
-	// ---------------------------------------------------------------
-	// DETALLE PAGOS RECURRENTES POR FECHA
-	
-	List<GastoRecurrentesPagosDto> obtenerDetallePagosRealizados(
-			LocalDateTime fechaInicio, 
-			LocalDateTime fechaFin, List<EstadoMovimiento> estados, List<Boolean> recurrente);
+	List<GastoRecurrentePagoDto> obtenerPagosRecurrentes(
+	        Long usuarioId,
+	        LocalDateTime fechaInicio,
+	        LocalDateTime fechaFin
+	    );
 	
 }

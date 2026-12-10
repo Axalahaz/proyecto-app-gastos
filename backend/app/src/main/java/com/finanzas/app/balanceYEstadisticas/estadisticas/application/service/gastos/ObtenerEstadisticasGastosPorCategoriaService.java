@@ -1,17 +1,18 @@
 package com.finanzas.app.balanceYEstadisticas.estadisticas.application.service.gastos;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.finanzas.app.balanceYEstadisticas.balance.application.dto.gasto.BalanceGastosResponse;
-import com.finanzas.app.balanceYEstadisticas.balance.application.dto.gasto.GastoResumenDto;
-import com.finanzas.app.balanceYEstadisticas.balance.domain.BalanceGastoQueryRepository;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.ResolverPeriodo;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.PeriodoDto;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.EstadisticasGastosResponse;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoTotalPorCategoriaDto;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.EstadisticasGastoQueryRepository;
 import com.finanzas.app.balanceYEstadisticas.shared.FiltroTipoPeriodo;
-import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
-import com.finanzas.app.shared.exception.exceptionImpl.ValidationException;
+import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 
 import lombok.RequiredArgsConstructor;
 
@@ -20,49 +21,38 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ObtenerEstadisticasGastosPorCategoriaService {
 
-    private final BalanceGastoQueryRepository repository;
+    private final EstadisticasGastoQueryRepository repository;
 
-    public BalanceGastosResponse ejecutar(
-    		FiltroTipoPeriodo filtroFecha,
+    private final ResolverPeriodo resolverPeriodo;
+    
+    private final UsuarioAutenticado usuarioAutenticado;
+    
+    public EstadisticasGastosResponse ejecutar(
+    		FiltroTipoPeriodo filtroPeriodo,
     		LocalDate fecha, 
     		LocalDate fechaDesde,
     		LocalDate fechaHasta
     		) {
 
-        LocalDateTime fechaInicio;
-        LocalDateTime fechaFin;
-        
-        switch (filtroFecha) {
-			case DIARIO -> {
-				fechaInicio = fecha.atStartOfDay(); // 2026-06-03T00:00:00
-				fechaFin = fecha.plusDays(1).atStartOfDay(); // 2026-06-04T00:00:00
-			}
-			case MENSUAL -> {
-				fechaInicio = fecha.withDayOfMonth(1).atStartOfDay();
-				fechaFin = fecha.withDayOfMonth(1).plusMonths(1).atStartOfDay();
-			}
-			case ANUAL -> {
-				fechaInicio = fecha.withDayOfYear(1).atStartOfDay();
-				fechaFin = fecha.withDayOfYear(1).plusYears(1).atStartOfDay();
-			}
-			case PERSONALIZADO -> {
-				fechaInicio = fechaDesde.atStartOfDay();
-			    fechaFin = fechaHasta.plusDays(1).atStartOfDay();
-			}
-			default -> { throw ValidationException.of("Filtro de tipo de fecha invalido"); }
-		}
-        
+    	Long usuarioId = usuarioAutenticado.obtenerId();
+    	
+    	// Se resuelve y valida el periodo
+    	PeriodoDto periodo = resolverPeriodo.resolver(
+    			filtroPeriodo,
+	            fecha,
+	            fechaDesde,
+	            fechaHasta
+	        );
+    	
+        // se toman solo activos
         List<GastoTotalPorCategoriaDto> porCategoria =
-                repository.obtenerTotalPorCategoria(userId, fechaInicio, fechaFin, estados);
+                repository.obtenerTotalPorCategoria(usuarioId, periodo.fechaInicio(), periodo.fechaFin());
 
-        return new BalanceGastosResponse(
-        		filtroFecha.name(),
-        		fechaInicio,
-        		fechaFin,
-        		resumenActivos.cantidad(), 
-        		resumenActivos.total(), 
-        		resumenAnulados.cantidad(), 
-        		resumenAnulados.total()
+        return new EstadisticasGastosResponse(
+        		filtroPeriodo.name(),
+        		periodo.fechaInicio(),
+        		periodo.fechaFin(),
+        		porCategoria
         		);
     }
 }

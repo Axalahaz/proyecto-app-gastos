@@ -3,20 +3,14 @@ package com.finanzas.app.balanceYEstadisticas.estadisticas.infraestructure;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import com.finanzas.app.balanceYEstadisticas.balance.application.dto.gasto.GastoResumenDto;
-import com.finanzas.app.balanceYEstadisticas.balance.domain.BalanceGastoQueryRepository;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.AgrupacionEvolucion;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoMovimientoEvolucionDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoTotalPorCategoriaDto;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrenteResumenDto;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentesPagosDto;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentePagoDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.EstadisticasGastoQueryRepository;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.dto.GastoEvolucionDto;
 import com.finanzas.app.gastos.gastos.infrastructure.respository.GastoQueryRepositoryJPA;
 import com.finanzas.app.gastos.recurrentes.domain.EstadoConf;
 import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
@@ -31,12 +25,13 @@ public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQu
 
 	@Override
 	public List<GastoTotalPorCategoriaDto> obtenerTotalPorCategoria(
+			Long usuarioId,
 			LocalDateTime fechaInicio, 
 			LocalDateTime fechaFin
 	) {
 		
 		List<Object[]> lista = gastoJPA.obtenerTotalesPorCategoria(
-				fechaInicio, fechaFin, EstadoMovimiento.ACTIVO.name());
+				usuarioId, fechaInicio, fechaFin, EstadoMovimiento.ACTIVO);
 	    
 		return lista.stream()
 	            .map(obj -> new GastoTotalPorCategoriaDto(
@@ -50,24 +45,25 @@ public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQu
 	// -------
 	
 	@Override
-	public List<GastoEvolucionDto> obtenerEvolucionGastos(
+	public List<GastoMovimientoEvolucionDto> obtenerGastosMovimientoEvolucion(
+			Long usuarioId,
 	        LocalDateTime fechaInicio,
-	        LocalDateTime fechaFin,
-	        AgrupacionEvolucion agrupacion
+	        LocalDateTime fechaFin
 	    ) {
 		
-		List<Object[]> filas = gastoJPA.consultarEvolucionGastos(
+		List<Object[]> filas = gastoJPA.obtenerGastosPorPeriodo(
+				usuarioId,
 			    fechaInicio,
 			    fechaFin,
-			    agrupacion.getUnidadPostgres(),
-			    EstadoMovimiento.ACTIVO.name()
+			    EstadoMovimiento.ACTIVO
 			);
 		
 		return filas.stream()
-		        .map(obj -> new GastoEvolucionDto(
+		        .map(obj -> new GastoMovimientoEvolucionDto(
 		        		(Long) obj[0],
-		        		((Timestamp) obj[1]).toLocalDateTime(),
-		                (BigDecimal) obj[2]
+		        		(String) obj[01],
+		        		((Timestamp) obj[2]).toLocalDateTime(),
+		                (BigDecimal) obj[3]
 		        ))
 		        .toList();
 	}
@@ -75,35 +71,26 @@ public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQu
 	// -------
 
 	@Override
-	public GastoRecurrenteResumenDto obtenerResumenPagos(
+	public List<GastoRecurrentePagoDto> obtenerPagosRecurrentes(
+			Long usuarioId,
 			LocalDateTime fechaInicio, 
-			LocalDateTime fechaFin,
-			EstadoMovimiento filtroEstadoMov
+			LocalDateTime fechaFin
 	) {
-		Object[] resultado = gastoJPA.obtenerResumenPagos(fechaInicio, fechaFin, filtroEstadoMov);
-		
-		return GastoRecurrenteResumenDto.crear(
-                (Long) resultado[0],
-                (BigDecimal) resultado[1]
-        );
-	}
+		List<Object[]> resultados = gastoJPA.obtenerEvolucionGastosRecurrentes(
+		        usuarioId,
+		        fechaInicio,
+		        fechaFin,
+		        EstadoMovimiento.ACTIVO,
+		        EstadoConf.ACTIVA
+		    );
 
-	@Override
-	public List<GastoRecurrentesPagosDto> obtenerDetallePagosRealizados(
-			LocalDateTime fechaInicio,
-			LocalDateTime fechaFin, 
-			List<EstadoMovimiento> estados, 
-			List<EstadoConf> recurrente
-	) {
-		return gastoJPA.obtenerDetallePagosRealizados(fechaInicio, fechaFin, estados, recurrente)
-	            .stream()
-	            .map(obj -> GastoRecurrentesPagosDto.of(
-	                    (String) obj[0],
-	                    (BigDecimal) obj[1],
-	                    (String) obj[2],
-	                    (LocalDateTime) obj[3]
-	            ))
-	            .toList();
+		    return resultados.stream()
+		        .map(resultado -> new GastoRecurrentePagoDto(
+		            ((Number) resultado[0]).longValue(),
+		            (String) resultado[1],
+		            ((Timestamp) resultado[2]).toLocalDateTime(),
+		            (BigDecimal) resultado[3]
+		        ))
+		        .toList();
 	}
-
 }

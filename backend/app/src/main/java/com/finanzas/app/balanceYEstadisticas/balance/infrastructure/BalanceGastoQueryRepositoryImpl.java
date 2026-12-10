@@ -26,7 +26,7 @@ public class BalanceGastoQueryRepositoryImpl implements BalanceGastoQueryReposit
     		EstadoMovimiento filtroEstadoMov
     		) {
     	
-    	Object[] resumenGasto = gastoJPA.obtenerResumenGasto(usuarioId, fechaInicio, fechaFin, filtroEstadoMov.name());
+    	Object[] resumenGasto = gastoJPA.obtenerResumenGasto(usuarioId, fechaInicio, fechaFin, filtroEstadoMov);
     	
         return new GastoResumenDto(
         		(Long) resumenGasto[0],

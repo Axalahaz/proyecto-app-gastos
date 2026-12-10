@@ -1,7 +1,6 @@
 package com.finanzas.app.balanceYEstadisticas.estadisticas.presentation;
 
 import java.time.LocalDate;
-import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -12,11 +11,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.EvolucionFinancieraResponse;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.EstadisticasGastosResponse;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoTotalPorCategoriaDto;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.BalanceGastosRecurrentesResponse;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.EvolucionGastosRecurrentesResponse;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.service.gastos.ObtenerEvolucionFinancieraService;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.service.gastosRecurrentes.ObtenerEvolucionGastosRecurrentesService;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.service.gastos.ObtenerEstadisticasGastosPorCategoriaService;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.service.gastosRecurrentes.ObtenerEstadisticasGastoRecurrenteService;
 import com.finanzas.app.balanceYEstadisticas.shared.FiltroTipoPeriodo;
 
 import lombok.RequiredArgsConstructor;
@@ -30,7 +28,7 @@ public class EstadisticasController {
 	private final ObtenerEvolucionFinancieraService obtenerEvolucionFinanciera;
 	private final ObtenerEstadisticasGastosPorCategoriaService obtenerGastosPorCategoriaService;
 	
-	private final ObtenerEstadisticasGastoRecurrenteService obtenerGastoRecurrenteService; // ver si sirve!
+	private final ObtenerEvolucionGastosRecurrentesService obtenerGastoRecurrenteService; // ver si sirve!
 	
 	// ----------------------------------------------------
     // OBTENER DISTRIBUCION GASTOS POR CATEGORIA, solo activos (**futuro agregar ingresos)
@@ -50,7 +48,7 @@ public class EstadisticasController {
 	 }
 
 	 // ----------------------------------------------------
-	 // OBTENER DISTRIBUCION GASTOS POR CATEGORIA, solo activos (**futuro agregar ingresos)
+	 // OBTENER EVOLUCION FINANCIERA, solo activos (**futuro agregar ingresos)
 	 
 	 @GetMapping("/evolucion-gastos")
 	 public ResponseEntity<EvolucionFinancieraResponse> ObtenerEvolucionFinancieraService(
@@ -70,16 +68,16 @@ public class EstadisticasController {
 	 // OBTENER BALANCE GASTOS ASOCIADOS A CONFIGURACION GASTO RECURRENTE
 	 
 	 @GetMapping("/gastos-recurrentes")
-	 public ResponseEntity<BalanceGastosRecurrentesResponse> obtenerEstadisticasGastoRecurrente(
+	 public ResponseEntity<EvolucionGastosRecurrentesResponse> obtenerEstadisticasGastoRecurrente(
 			 @RequestParam(defaultValue = "MENSUAL") FiltroTipoPeriodo filtroPeriodo,
 			 @RequestParam(required = false) LocalDate fecha,
 		        @RequestParam(required = false) LocalDate fechaDesde,
 		        @RequestParam(required = false) LocalDate fechaHasta
 			 ) {
-		 BalanceGastosRecurrentesResponse balance = obtenerGastoRecurrenteService.ejecutar(
+		 EvolucionGastosRecurrentesResponse resultado = obtenerGastoRecurrenteService.ejecutar(
 				 filtroPeriodo, fecha, fechaDesde, fechaHasta
 				 );
 		 
-		 return ResponseEntity.ok(balance);
+		 return ResponseEntity.ok(resultado);
 	 }
 }
