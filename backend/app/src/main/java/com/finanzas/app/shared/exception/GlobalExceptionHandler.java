@@ -1,6 +1,7 @@
 package com.finanzas.app.shared.exception;
 
 import jakarta.validation.ConstraintViolationException;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,6 +17,7 @@ import com.finanzas.app.shared.exception.exceptionImpl.TooManyRequestsException;
 import com.finanzas.app.shared.exception.model.ErrorResponse;
 import com.finanzas.app.shared.exception.model.ErrorType;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -79,6 +81,8 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(HttpMessageNotReadableException.class)
 	public ResponseEntity<ErrorResponse> handleInvalidBody(
 	        HttpMessageNotReadableException ex) {
+		
+		log.error("> Error JSON invalido", ex);
 
 	    return buildResponse(
 	            ErrorType.INVALID_BODY,
@@ -167,6 +171,8 @@ public class GlobalExceptionHandler {
     	// Registrar el error completo en los logs del servidor.
         // No devolver detalles internos al cliente.
     	
+		log.error("> Error interno del servidor", ex);
+
     	return buildResponse(
     			ErrorType.INTERNAL_SERVER_ERROR, 
     			"Error interno del servidor", 

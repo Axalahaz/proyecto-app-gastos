@@ -3,7 +3,7 @@ package com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gasto
 import java.math.BigDecimal;
 
 public record GastoTotalPorCategoriaDto (
-		Long id,
-		String categoria,
+		Long categoriaId,
+		String nombreCategoria,
 		BigDecimal totalActivos
 ) {}

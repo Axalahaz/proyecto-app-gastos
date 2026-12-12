@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteApplication;
-import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteData;
+import com.finanzas.app.gastos.recurrentes.application.contract.data.ConfGastoRecurrenteData;
 import com.finanzas.app.gastos.recurrentes.application.service.write.EliminarTodosPorUsuarioConfGastoRecurrenteCommandService;
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrente;
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrenteRepository;
@@ -72,7 +72,7 @@ public class ConfGastoRecurrenteApplicationService implements ConfGastoRecurrent
         return new ConfGastoRecurrenteData(
             confGastoRecurrente.getId(),
             confGastoRecurrente.getUsuarioId(),
-            confGastoRecurrente.getDescripcion(),
+        	confGastoRecurrente.getDescripcion(),
             confGastoRecurrente.getCategoriaGastoId(),
             confGastoRecurrente.getPeriodicidad().getFrecuencia(),
             confGastoRecurrente.getPeriodicidad().getDiaVencimiento(),

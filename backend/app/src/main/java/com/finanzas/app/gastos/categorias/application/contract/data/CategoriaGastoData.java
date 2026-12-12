@@ -1,4 +1,4 @@
-package com.finanzas.app.gastos.categorias.application.contract;
+package com.finanzas.app.gastos.categorias.application.contract.data;
 
 import com.finanzas.app.shared.domain.vo.UsuarioId;
 

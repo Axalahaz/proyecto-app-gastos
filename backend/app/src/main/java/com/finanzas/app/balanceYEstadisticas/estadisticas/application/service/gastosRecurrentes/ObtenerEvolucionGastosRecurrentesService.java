@@ -8,13 +8,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.GeneradorPeriodosCalendarioCompleto;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.ResolverPeriodo;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.PeriodoDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.EvolucionGastosRecurrentesResponse;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentePagoDto;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentePagoEvolucionDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.SerieEvolucionGastoRecurrenteDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.EstadisticasGastoQueryRepository;
 import com.finanzas.app.balanceYEstadisticas.shared.FiltroTipoPeriodo;
+import com.finanzas.app.balanceYEstadisticas.shared.ResolverPeriodo;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 
 import lombok.RequiredArgsConstructor;
@@ -51,13 +51,13 @@ public class ObtenerEvolucionGastosRecurrentesService  {
 	        );
     
 	 	// Recuperar los pagos recurrentes del período.
-	    List<GastoRecurrentePagoDto> pagos =
-	        repository.obtenerPagosRecurrentes(
+	    List<GastoRecurrentePagoEvolucionDto> listaPagos =
+	        repository.obtenerPagosRecurrentesEvolucion(
 	            usuarioId,
 	            periodo.fechaInicio(),
 	            periodo.fechaFin()
         );
-        
+	    
 	    // Generar todos los períodos esperados.
         List<LocalDateTime> periodos = generadorPeriodosCalendarioCompleto.generar(
             periodo.fechaInicio(),
@@ -68,7 +68,7 @@ public class ObtenerEvolucionGastosRecurrentesService  {
         // Consolidar los pagos en series por configuración.
         List<SerieEvolucionGastoRecurrenteDto> evolucion =
             consolidador.consolidar(
-                pagos,
+                listaPagos,
                 periodos,
                 periodo.agrupacion()
             );

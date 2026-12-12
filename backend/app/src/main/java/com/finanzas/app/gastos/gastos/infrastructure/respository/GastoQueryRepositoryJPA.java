@@ -3,19 +3,22 @@ package com.finanzas.app.gastos.gastos.infrastructure.respository;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.finanzas.app.balanceYEstadisticas.balance.application.dto.gasto.GastoResumenDto;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.NoRepositoryBean;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
+import com.finanzas.app.gastos.gastos.application.contract.data.GastoMovimientoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.contract.data.GastoRecurrentePagoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.contract.data.GastoTotalPorCategoriaData;
 import com.finanzas.app.gastos.gastos.infrastructure.GastoEntityJPA;
-import com.finanzas.app.gastos.recurrentes.domain.EstadoConf;
 import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
 
 // READ MODEL / REPORTING
 
-//@Repository
-@NoRepositoryBean
+@Repository
 public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, Long>{
 	
 	// ********************************
@@ -25,14 +28,17 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 	// TOTAL GASTOS POR PERIODO
 	
 	@Query("""
-			SELECT COUNT(g), COALESCE(SUM(g.monto), 0)
+			SELECT new com.finanzas.app.balanceYEstadisticas.balance.application.dto.gasto.GastoResumenDto(
+				COUNT(g), 
+				COALESCE(SUM(g.importe), 0)
+			)
 			FROM GastoEntityJPA g
 			WHERE g.usuarioId = :usuarioId
 				AND g.estado = :filtroEstadoMov
 				AND g.fechaCreacion >= :fechaInicio
 				AND g.fechaCreacion < :fechafin
 			""")
-	Object[] obtenerResumenGasto(
+	GastoResumenDto obtenerResumenGasto(
 			@Param("usuarioId") Long usuarioId,
 			@Param("fechaInicio") LocalDateTime fechaInicio,
 			@Param("fechafin") LocalDateTime fechafin,
@@ -43,21 +49,22 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 	// --------- ESTADISTICAS ---------
 	// ********************************
 	
-	// TOTAL GASTOS POR CATEGORIA
+	// TOTAL GASTOS POR CATEGORIA (listo)
 	
 	@Query("""
-		    SELECT c.id, c.nombre, COALESCE(SUM(g.monto), 0)
-		    FROM GastoEntityJPA g
-		    JOIN CategoriaGastoEntityJPA c
-		        ON c.id = g.categoriaGastoId
-		    WHERE g.usuarioId = :usuarioId 
-			    AND g.estado = :filtroEstadoMov
-			    AND g.fechaCreacion >= :fechaInicio
-				AND g.fechaCreacion < :fechafin
-			GROUP BY c.id, c.nombre
-			ORDER BY c.nombre ASC
-		""")
-	List<Object[]> obtenerTotalesPorCategoria(
+		SELECT new com.finanzas.app.gastos.gastos.application.dto.GastoTotalPorCategoriaData(
+	        g.categoriaGastoId,
+	        COALESCE(SUM(g.importe), 0)
+	    )
+	    FROM GastoEntityJPA g
+	    WHERE g.usuarioId = :usuarioId
+	        AND g.estado = :estado
+	        AND g.fechaCreacion >= :fechaInicio
+	        AND g.fechaCreacion < :fechaFin
+	    GROUP BY g.categoriaGastoId
+	    ORDER BY g.categoriaGastoId ASC
+	    """)
+	List<GastoTotalPorCategoriaData> obtenerTotalesPorCategoria(
 			@Param("usuarioId") Long usuarioId,
 			@Param("fechaInicio") LocalDateTime fechaInicio,
 		    @Param("fechafin") LocalDateTime fechafin,
@@ -67,7 +74,12 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 	// LISTA GASTOS
 	
 	@Query("""
-		    SELECT g.id, g.descripcion, g.fechaCreacion, g.monto
+		SELECT new com.finanzas.app.gastos.gastos.application.dto.GastoMovimientoEvolucionData(
+			    g.id, 
+			    g.descripcion, 
+			    g.fechaCreacion, 
+			    g.importe
+		    )
 		    FROM GastoEntityJPA g
 		    WHERE g.usuarioId = :usuarioId 
 		    	AND g.estado = :filtroEstadoMov
@@ -75,7 +87,7 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 		    	AND g.fechaCreacion < :fechaFin
 		    ORDER BY g.fechaCreacion ASC
 		    """)
-	List<Object[]> obtenerGastosPorPeriodo(
+	List<GastoMovimientoEvolucionData> obtenerGastosPorPeriodo(
 		@Param("usuarioId") Long usuarioId,
 	    @Param("fechaInicio") LocalDateTime fechaInicio,
 	    @Param("fechaFin") LocalDateTime fechaFin,
@@ -87,29 +99,25 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 	// LISTA GASTOS PAGOS RECURRENTES
 	
 	@Query("""
-			SELECT
-			    g.confGastoRecurrente.id,
-	            cgr.descripcion,
-	            g.fechaCreacion,
-	            g.monto
+		SELECT new com.finanzas.app.gastos.gastos.application.dto.GastoRecurrentePagoEvolucionData(
+				g.id,
+			    g.confGastoRecurrenteId,
+	            g.fechaPagoRecurrente,
+	            g.importe,
+	        )
 			FROM GastoEntityJPA g
-			INNER JOIN ConfGastoRecurrenteEntityJPA cgr
-			    ON cgr.id = g.confGastoRecurrenteId
 			WHERE g.usuarioId = :usuarioId 
-				AND cgr.usuarioId = :usuarioId 
 				AND g.confGastoRecurrenteId IS NOT NULL
 				AND g.estado = :filtroEstadoMov
-				AND g.fechaCreacion >= :fechaInicio
-				AND g.fechaCreacion < :fechaFin
-				AND cgr.estado = :estadoRecurrente
-			ORDER BY fecha ASC;
+				AND g.fechaPagoRecurrente >= :fechaInicio
+				AND g.fechaPagoRecurrente < :fechaFin
+			ORDER BY g.fechaPagoRecurrente ASC
 			""")
-	List<Object[]> obtenerEvolucionGastosRecurrentes(
+	List<GastoRecurrentePagoEvolucionData> obtenerPagosRecurrentesPorPeriodo(
 			@Param("usuarioId") Long usuarioId,
 			@Param("fechaInicio") LocalDateTime fechaInicio,
-			@Param("fechafin") LocalDateTime fechafin,
-			@Param("filtroEstadoMov") EstadoMovimiento filtroEstadoMov,
-			@Param("estadoRecurrente") EstadoConf estadoRecurrente
+			@Param("fechaFin") LocalDateTime fechaFin,
+			@Param("filtroEstadoMov") EstadoMovimiento filtroEstadoMov
 			);
 	
 }

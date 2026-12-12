@@ -5,7 +5,7 @@ import java.util.List;
 
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoMovimientoEvolucionDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoTotalPorCategoriaDto;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentePagoDto;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentePagoEvolucionDto;
 
 // READ MODEL
 
@@ -31,7 +31,7 @@ public interface EstadisticasGastoQueryRepository {
 	// ---------------------------------------------------------------
 	// LISTA PAGOS RECURRENTES (activos)
 	
-	List<GastoRecurrentePagoDto> obtenerPagosRecurrentes(
+	List<GastoRecurrentePagoEvolucionDto> obtenerPagosRecurrentesEvolucion(
 	        Long usuarioId,
 	        LocalDateTime fechaInicio,
 	        LocalDateTime fechaFin

@@ -6,12 +6,12 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.ResolverPeriodo;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.PeriodoDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.EstadisticasGastosResponse;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoTotalPorCategoriaDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.EstadisticasGastoQueryRepository;
 import com.finanzas.app.balanceYEstadisticas.shared.FiltroTipoPeriodo;
+import com.finanzas.app.balanceYEstadisticas.shared.ResolverPeriodo;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 
 import lombok.RequiredArgsConstructor;
@@ -21,6 +21,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ObtenerEstadisticasGastosPorCategoriaService {
 
+	
     private final EstadisticasGastoQueryRepository repository;
 
     private final ResolverPeriodo resolverPeriodo;

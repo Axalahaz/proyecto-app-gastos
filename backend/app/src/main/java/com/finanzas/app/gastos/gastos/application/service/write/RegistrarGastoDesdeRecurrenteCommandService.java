@@ -14,7 +14,7 @@ import com.finanzas.app.gastos.gastos.domain.Gasto;
 import com.finanzas.app.gastos.gastos.presentation.dto.GastoResponse;
 import com.finanzas.app.gastos.gastos.domain.GastoRepository;
 import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteApplication;
-import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteData;
+import com.finanzas.app.gastos.recurrentes.application.contract.data.ConfGastoRecurrenteData;
 import com.finanzas.app.gastos.recurrentes.domain.EstadoConf;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.Frecuencia;

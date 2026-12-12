@@ -12,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.GeneradorPeriodosCalendarioCompleto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.NormalizarFecha;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.ResolverPeriodo;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.AgrupacionEvolucion;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.EvolucionFinancieraDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.EvolucionFinancieraResponse;
@@ -20,6 +19,7 @@ import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.Period
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoMovimientoEvolucionDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.EstadisticasGastoQueryRepository;
 import com.finanzas.app.balanceYEstadisticas.shared.FiltroTipoPeriodo;
+import com.finanzas.app.balanceYEstadisticas.shared.ResolverPeriodo;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 
 import lombok.RequiredArgsConstructor;
@@ -61,7 +61,7 @@ public class ObtenerEvolucionFinancieraService {
                 		periodo.fechaInicio(), 
                 		periodo.fechaFin()
                 		);
-       
+        
         // Se completa fechas faltantes del periodo
         List<LocalDateTime> periodos = generadorPeriodosCalendarioCompleto.generar(
         		periodo.fechaInicio(), 
@@ -95,7 +95,7 @@ public class ObtenerEvolucionFinancieraService {
                 gasto -> normalizarFecha.normalizar(gasto.fechaCreacion(), agrupacion),
                 Collectors.reducing(
                     BigDecimal.ZERO,
-                    GastoMovimientoEvolucionDto::monto,
+                    GastoMovimientoEvolucionDto::importe,
                     BigDecimal::add
                 )
             ));

@@ -7,5 +7,5 @@ public record GastoMovimientoEvolucionDto(
 		Long id,
 	    String descripcion,
 	    LocalDateTime fechaCreacion,
-	    BigDecimal monto
+	    BigDecimal importe
 	) {}

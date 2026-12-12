@@ -2,6 +2,7 @@ package com.finanzas.app.balanceYEstadisticas.estadisticas.application.service.g
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Component;
 
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.NormalizarFecha;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.AgrupacionEvolucion;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentePagoDto;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentePagoEvolucionDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.PuntoEvolucionGastoRecurrenteDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.SerieEvolucionGastoRecurrenteDto;
 
@@ -26,45 +27,45 @@ public class ConsolidadorEvolucionGastosRecurrentes {
     private final NormalizarFecha normalizarFecha;
 
     public List<SerieEvolucionGastoRecurrenteDto> consolidar(
-            List<GastoRecurrentePagoDto> pagos,
+            List<GastoRecurrentePagoEvolucionDto> pagos,
             List<LocalDateTime> periodos,
             AgrupacionEvolucion agrupacion) {
 
         // Agrupar los pagos por configuración recurrente.
-        Map<Long, List<GastoRecurrentePagoDto>> pagosPorConfiguracion =
+        Map<Long, List<GastoRecurrentePagoEvolucionDto>> pagosPorConfiguracion =
                 pagos.stream()
                     .collect(Collectors.groupingBy(
-                        GastoRecurrentePagoDto::idConfiguracion,
+                    	GastoRecurrentePagoEvolucionDto::idConfiguracion,
                         LinkedHashMap::new,
                         Collectors.toList()
                     ));
 
-        List<SerieEvolucionGastoRecurrenteDto> series =
-                new ArrayList<>();
+        List<SerieEvolucionGastoRecurrenteDto> series = new ArrayList<>();
 
         // Construir una serie independiente para cada configuración.
-        for (Map.Entry<Long, List<GastoRecurrentePagoDto>> entry
-                : pagosPorConfiguracion.entrySet()) {
+        for (Map.Entry<Long, List<GastoRecurrentePagoEvolucionDto>> entry : pagosPorConfiguracion.entrySet()) {
 
             Long idConfiguracion = entry.getKey();
 
-            List<GastoRecurrentePagoDto> pagosConfiguracion =
-                    entry.getValue();
+            List<GastoRecurrentePagoEvolucionDto> pagosConfiguracion = entry.getValue();
 
-            String nombre = pagosConfiguracion.get(0).descripcion();
+            String descripcion = pagosConfiguracion.get(0).descripcionConf();
+
+            // obtiene el estado de la configuración asociada a ese pago.
+            String estado = pagosConfiguracion.get(0).estadoConf();
 
             // Agrupar y sumar los pagos por período.
             Map<LocalDateTime, BigDecimal> totalesPorPeriodo =
                     new HashMap<>();
 
-            for (GastoRecurrentePagoDto pago : pagosConfiguracion) {
+            for (GastoRecurrentePagoEvolucionDto pago : pagosConfiguracion) {
 
                 LocalDateTime fechaPeriodo =
                         normalizarFecha.normalizar(pago.fecha(), agrupacion);
 
                 totalesPorPeriodo.merge(
                     fechaPeriodo,
-                    pago.monto(),
+                    pago.importe(),
                     BigDecimal::add
                 );
             }
@@ -82,8 +83,9 @@ public class ConsolidadorEvolucionGastosRecurrentes {
                         .toList();
 
             series.add(new SerieEvolucionGastoRecurrenteDto(
-                idConfiguracion,
-                nombre,
+                idConfiguracion, 
+                descripcion,
+                estado,
                 evolucion
             ));
         }

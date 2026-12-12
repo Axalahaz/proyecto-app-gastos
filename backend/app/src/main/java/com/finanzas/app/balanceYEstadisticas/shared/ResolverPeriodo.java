@@ -1,4 +1,4 @@
-package com.finanzas.app.balanceYEstadisticas.estadisticas.application;
+package com.finanzas.app.balanceYEstadisticas.shared;
 
 import java.time.LocalDate;
 
@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.AgrupacionEvolucion;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.PeriodoDto;
-import com.finanzas.app.balanceYEstadisticas.shared.FiltroTipoPeriodo;
+import com.finanzas.app.shared.exception.exceptionImpl.ValidationException;
 
 @Component
 public class ResolverPeriodo {
@@ -18,7 +18,7 @@ public class ResolverPeriodo {
             LocalDate fechaHasta) {
 
         if (tipoPeriodo == null) {
-            throw new IllegalArgumentException(
+        	throw ValidationException.of(
                 "El tipo de período es obligatorio."
             );
         }
@@ -61,13 +61,13 @@ public class ResolverPeriodo {
 
             case PERSONALIZADO -> {
                 if (fechaDesde == null || fechaHasta == null) {
-                    throw new IllegalArgumentException(
+                	throw ValidationException.of(
                         "Debe indicar ambas fechas para el período personalizado."
                     );
                 }
 
                 if (fechaDesde.isAfter(fechaHasta)) {
-                    throw new IllegalArgumentException(
+                	throw ValidationException.of(
                         "La fecha desde no puede ser posterior a la fecha hasta."
                     );
                 }
@@ -81,9 +81,10 @@ public class ResolverPeriodo {
         };
     }
 
+    // ----------------------------
     private void validarFecha(LocalDate fecha) {
         if (fecha == null) {
-            throw new IllegalArgumentException(
+            throw ValidationException.of(
                 "Debe indicar una fecha para el período seleccionado."
             );
         }

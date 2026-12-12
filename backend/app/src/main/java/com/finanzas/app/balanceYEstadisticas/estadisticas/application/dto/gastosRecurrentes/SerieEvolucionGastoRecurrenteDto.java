@@ -4,6 +4,7 @@ import java.util.List;
 
 public record SerieEvolucionGastoRecurrenteDto(
 	    Long idConfiguracion,
-	    String nombre,
+	    String descripcion,
+	    String estado,
 	    List<PuntoEvolucionGastoRecurrenteDto> evolucion
 	) {}

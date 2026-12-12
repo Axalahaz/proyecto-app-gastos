@@ -27,7 +27,6 @@ public class EstadisticasController {
 
 	private final ObtenerEvolucionFinancieraService obtenerEvolucionFinanciera;
 	private final ObtenerEstadisticasGastosPorCategoriaService obtenerGastosPorCategoriaService;
-	
 	private final ObtenerEvolucionGastosRecurrentesService obtenerGastoRecurrenteService; // ver si sirve!
 	
 	// ----------------------------------------------------
@@ -65,9 +64,9 @@ public class EstadisticasController {
 	 }
 	
 	 // ----------------------------------------------------
-	 // OBTENER BALANCE GASTOS ASOCIADOS A CONFIGURACION GASTO RECURRENTE
+	 // OBTENER EVOLUCION GASTOS ASOCIADOS A CONFIGURACION GASTO RECURRENTE
 	 
-	 @GetMapping("/gastos-recurrentes")
+	 @GetMapping("/evolucion-gastos-recurrentes")
 	 public ResponseEntity<EvolucionGastosRecurrentesResponse> obtenerEstadisticasGastoRecurrente(
 			 @RequestParam(defaultValue = "MENSUAL") FiltroTipoPeriodo filtroPeriodo,
 			 @RequestParam(required = false) LocalDate fecha,

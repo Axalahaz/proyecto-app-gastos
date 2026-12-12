@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-// WRITE MODEL
+// READ Y WRITE MODEL DENTRO DEL CONTEXTO
 
 public interface GastoRepository {
 	

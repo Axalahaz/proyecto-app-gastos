@@ -1,7 +1,5 @@
 package com.finanzas.app.balanceYEstadisticas.estadisticas.infraestructure;
 
-import java.math.BigDecimal;
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -9,11 +7,14 @@ import org.springframework.stereotype.Repository;
 
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoMovimientoEvolucionDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos.GastoTotalPorCategoriaDto;
-import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentePagoDto;
+import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes.GastoRecurrentePagoEvolucionDto;
 import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.EstadisticasGastoQueryRepository;
-import com.finanzas.app.gastos.gastos.infrastructure.respository.GastoQueryRepositoryJPA;
-import com.finanzas.app.gastos.recurrentes.domain.EstadoConf;
-import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
+import com.finanzas.app.gastos.categorias.application.contract.CategoriaGastoApplication;
+import com.finanzas.app.gastos.gastos.application.contract.GastoApplication;
+import com.finanzas.app.gastos.gastos.application.contract.data.GastoMovimientoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.contract.data.GastoRecurrentePagoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.contract.data.GastoTotalPorCategoriaData;
+import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteApplication;
 
 import lombok.RequiredArgsConstructor;
 
@@ -21,7 +22,9 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQueryRepository {
 
-    private final GastoQueryRepositoryJPA gastoJPA;
+    private final GastoApplication gastoApplication;
+    private final CategoriaGastoApplication categoriaGastoApplication;
+    private final ConfGastoRecurrenteApplication confGastoRecurrenteApplication;
 
 	@Override
 	public List<GastoTotalPorCategoriaDto> obtenerTotalPorCategoria(
@@ -30,16 +33,24 @@ public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQu
 			LocalDateTime fechaFin
 	) {
 		
-		List<Object[]> lista = gastoJPA.obtenerTotalesPorCategoria(
-				usuarioId, fechaInicio, fechaFin, EstadoMovimiento.ACTIVO);
-	    
-		return lista.stream()
-	            .map(obj -> new GastoTotalPorCategoriaDto(
-	            		(Long) obj[0],
-	                    (String) obj[1],
-	                    (BigDecimal) obj[2]
-	            ))
-	            .toList();
+		List<GastoTotalPorCategoriaData> lista = gastoApplication.obtenerTotalesPorCategoria(
+				usuarioId, 
+				fechaInicio, 
+				fechaFin
+				);
+		
+		
+		List<GastoTotalPorCategoriaDto> response = lista.stream()
+				.map(categoria -> 
+					new GastoTotalPorCategoriaDto(
+						categoria.categoriaId().value(),
+						categoriaGastoApplication.obtenerDatos(categoria.categoriaId().value(), usuarioId).nombre(),
+						categoria.total().value()
+						) 
+				)
+				.toList(); 
+		
+		return response;
 	}
 	
 	// -------
@@ -51,46 +62,49 @@ public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQu
 	        LocalDateTime fechaFin
 	    ) {
 		
-		List<Object[]> filas = gastoJPA.obtenerGastosPorPeriodo(
+		List<GastoMovimientoEvolucionData> lista = gastoApplication.obtenerGastosMovimientoEvolucion(
 				usuarioId,
 			    fechaInicio,
-			    fechaFin,
-			    EstadoMovimiento.ACTIVO
+			    fechaFin
 			);
 		
-		return filas.stream()
-		        .map(obj -> new GastoMovimientoEvolucionDto(
-		        		(Long) obj[0],
-		        		(String) obj[01],
-		        		((Timestamp) obj[2]).toLocalDateTime(),
-		                (BigDecimal) obj[3]
-		        ))
-		        .toList();
+		return lista.stream()
+				.map(gasto -> 
+				new GastoMovimientoEvolucionDto(
+						gasto.id(),
+						gasto.descripcion().value(),
+						gasto.fechaCreacion().value(),
+						gasto.importe().value()
+						)
+				)
+				.toList();
 	}
 	
 	// -------
 
 	@Override
-	public List<GastoRecurrentePagoDto> obtenerPagosRecurrentes(
+	public List<GastoRecurrentePagoEvolucionDto> obtenerPagosRecurrentesEvolucion(
 			Long usuarioId,
 			LocalDateTime fechaInicio, 
 			LocalDateTime fechaFin
 	) {
-		List<Object[]> resultados = gastoJPA.obtenerEvolucionGastosRecurrentes(
-		        usuarioId,
-		        fechaInicio,
-		        fechaFin,
-		        EstadoMovimiento.ACTIVO,
-		        EstadoConf.ACTIVA
-		    );
 
-		    return resultados.stream()
-		        .map(resultado -> new GastoRecurrentePagoDto(
-		            ((Number) resultado[0]).longValue(),
-		            (String) resultado[1],
-		            ((Timestamp) resultado[2]).toLocalDateTime(),
-		            (BigDecimal) resultado[3]
-		        ))
-		        .toList();
+		List<GastoRecurrentePagoEvolucionData> lista = gastoApplication.obtenerPagosRecurrentesEvolucion(
+				usuarioId,
+			    fechaInicio,
+			    fechaFin
+			);
+		
+		return lista.stream()
+				.map(pago -> 
+				new GastoRecurrentePagoEvolucionDto(
+						pago.idConfiguracion(),
+						confGastoRecurrenteApplication.obtenerDatos(pago.idConfiguracion(), usuarioId).descripcion().value(),
+						pago.fechaPagoRecurrente().value(),
+						pago.importe().value(),
+						confGastoRecurrenteApplication.obtenerDatos(pago.idConfiguracion(), usuarioId).estado().name()
+						)
+				)
+				.toList();
 	}
 }

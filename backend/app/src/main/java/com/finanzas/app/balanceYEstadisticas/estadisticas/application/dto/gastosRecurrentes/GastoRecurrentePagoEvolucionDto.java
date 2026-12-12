@@ -1,11 +1,14 @@
 package com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastosRecurrentes;
 
 import java.math.BigDecimal;
+
+
 import java.time.LocalDateTime;
 
-public record GastoRecurrentePagoDto(
+public record GastoRecurrentePagoEvolucionDto(
     Long idConfiguracion,
-    String descripcion,
+    String descripcionConf,
     LocalDateTime fecha,
-    BigDecimal monto
+    BigDecimal importe,
+    String estadoConf
 ) {}

@@ -1,6 +1,5 @@
 package com.finanzas.app.balanceYEstadisticas.balance.infrastructure;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Repository;
@@ -26,11 +25,8 @@ public class BalanceGastoQueryRepositoryImpl implements BalanceGastoQueryReposit
     		EstadoMovimiento filtroEstadoMov
     		) {
     	
-    	Object[] resumenGasto = gastoJPA.obtenerResumenGasto(usuarioId, fechaInicio, fechaFin, filtroEstadoMov);
-    	
-        return new GastoResumenDto(
-        		(Long) resumenGasto[0],
-        		(BigDecimal) resumenGasto[1]
-        	);
+        return gastoJPA.obtenerResumenGasto(
+    		    usuarioId, fechaInicio, fechaFin, filtroEstadoMov
+        		);
     }
 }
