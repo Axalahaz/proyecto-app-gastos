@@ -4,30 +4,19 @@ import com.finanzas.app.shared.domain.enums.Frecuencia;
 import com.finanzas.app.shared.exception.exceptionImpl.ConflictException;
 import com.finanzas.app.shared.exception.exceptionImpl.ValidationException;
 
-import lombok.Getter;
-
-@Getter
-public class PeriodicidadVO {
-
-    private final Frecuencia frecuencia;
-    private final Integer diaVencimiento;
-    private final Integer mesVencimiento;
-
-    public PeriodicidadVO(
-            Frecuencia frecuencia,
-            Integer diaVencimiento,
-            Integer mesVencimiento
+public record PeriodicidadVO (
+    Frecuencia frecuencia,
+    Integer diaVencimiento,
+    Integer mesVencimiento
     ) {
+	
+	public PeriodicidadVO {
         validarFrecuencia(frecuencia);
         validarPeriodicidad(
                 frecuencia,
                 diaVencimiento,
                 mesVencimiento
         );
-
-        this.frecuencia = frecuencia;
-        this.diaVencimiento = diaVencimiento;
-        this.mesVencimiento = mesVencimiento;
     }
 
     // ----------------------

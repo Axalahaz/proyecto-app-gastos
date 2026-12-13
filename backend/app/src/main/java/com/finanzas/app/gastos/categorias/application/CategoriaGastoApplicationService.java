@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.finanzas.app.gastos.categorias.application.contract.CategoriaGastoApplication;
-import com.finanzas.app.gastos.categorias.application.contract.data.CategoriaGastoData;
+import com.finanzas.app.gastos.categorias.application.dto.data.CategoriaGastoData;
 import com.finanzas.app.gastos.categorias.application.service.write.EliminarTodosPorUsuarioCategoriaGastoCommandService;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGasto;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGastoRepository;

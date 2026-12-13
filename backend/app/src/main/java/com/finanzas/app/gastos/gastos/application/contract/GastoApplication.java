@@ -3,10 +3,10 @@ package com.finanzas.app.gastos.gastos.application.contract;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoMovimientoEvolucionData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoRecurrentePagoEvolucionData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoTotalPorCategoriaData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoMovimientoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoRecurrentePagoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoTotalPorCategoriaData;
 
 /**
  * Define el contrato público de comunicación del componente

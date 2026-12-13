@@ -7,10 +7,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.finanzas.app.gastos.gastos.application.contract.GastoApplication;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoMovimientoEvolucionData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoRecurrentePagoEvolucionData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoTotalPorCategoriaData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoMovimientoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoRecurrentePagoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoTotalPorCategoriaData;
 import com.finanzas.app.gastos.gastos.application.service.write.EliminarTodosPorUsuarioGastoCommandService;
 import com.finanzas.app.gastos.gastos.domain.Gasto;
 import com.finanzas.app.gastos.gastos.domain.GastoQueryRepository;

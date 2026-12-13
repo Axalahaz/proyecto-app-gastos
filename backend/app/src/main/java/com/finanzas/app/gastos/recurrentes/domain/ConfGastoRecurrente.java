@@ -114,11 +114,11 @@ public class ConfGastoRecurrente {
     // ----------------------------------------------------
     // FRECUENCIA
     public boolean esAnual() {
-        return this.periodicidad.getFrecuencia() == Frecuencia.ANUAL;
+        return this.periodicidad.frecuencia() == Frecuencia.ANUAL;
     }
 
     public boolean esMensual() {
-        return this.periodicidad.getFrecuencia() == Frecuencia.MENSUAL;
+        return this.periodicidad.frecuencia() == Frecuencia.MENSUAL;
     }
 
     // ----------------------------------------------------

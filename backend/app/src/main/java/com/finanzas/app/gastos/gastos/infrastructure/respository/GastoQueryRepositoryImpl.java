@@ -5,9 +5,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoMovimientoEvolucionData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoRecurrentePagoEvolucionData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoTotalPorCategoriaData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoMovimientoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoRecurrentePagoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoTotalPorCategoriaData;
 import com.finanzas.app.gastos.gastos.domain.GastoQueryRepository;
 import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
 
@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class GastoQueryRepositoryImpl implements GastoQueryRepository{
 	
-	private final GastoQueryRepositoryJPA jpaRepository;
+	private final GastoQueryRepositoryJPA jpaQueryRepository;
 	
 	@Override
 	public List<GastoTotalPorCategoriaData> obtenerTotalesPorCategoria(
@@ -26,7 +26,7 @@ public class GastoQueryRepositoryImpl implements GastoQueryRepository{
 			LocalDateTime fechaFin
 			) {
 		
-		return jpaRepository.obtenerTotalesPorCategoria(
+		return jpaQueryRepository.obtenerTotalesPorCategoria(
 				usuarioId, 
 				fechaInicio, 
 				fechaFin, 
@@ -37,7 +37,7 @@ public class GastoQueryRepositoryImpl implements GastoQueryRepository{
 	@Override
 	public List<GastoMovimientoEvolucionData> obtenerGastosMovimientoEvolucion(Long usuarioId,
 			LocalDateTime fechaInicio, LocalDateTime fechaFin) {
-		return jpaRepository.obtenerGastosPorPeriodo(
+		return jpaQueryRepository.obtenerGastosPorPeriodo(
 				usuarioId, 
 				fechaInicio, 
 				fechaFin, 
@@ -48,7 +48,7 @@ public class GastoQueryRepositoryImpl implements GastoQueryRepository{
 	@Override
 	public List<GastoRecurrentePagoEvolucionData> obtenerPagosRecurrentesEvolucion(Long usuarioId,
 			LocalDateTime fechaInicio, LocalDateTime fechaFin) {
-		return jpaRepository.obtenerPagosRecurrentesPorPeriodo(
+		return jpaQueryRepository.obtenerPagosRecurrentesPorPeriodo(
 				usuarioId, 
 				fechaInicio, 
 				fechaFin, 

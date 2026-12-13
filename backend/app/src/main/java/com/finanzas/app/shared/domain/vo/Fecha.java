@@ -30,4 +30,21 @@ public record Fecha(LocalDateTime value) {
 
         return this.value.isAfter(otra.value);
     }
+    
+    // ----------------------------------------------------
+    // CONVERSION
+    
+    // Al recuperar de la BD y construir el dominio
+    public static Fecha of(LocalDateTime value) {
+		return value != null
+    			? new Fecha(value)
+    			: null;
+	}
+
+    // Al convertir el dominio para persistir
+    public static LocalDateTime toPrimitive(Fecha fecha) {
+    	return fecha != null
+    			? fecha.value()
+    			: null;
+    }
 }

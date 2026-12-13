@@ -9,4 +9,21 @@ public record UsuarioId(Long value) {
             throw ValidationException.of("El usuario debe ser válido");
         }
     }
+    
+    // ----------------------------------------------------
+    // CONVERSION
+    
+    // Al recuperar de la BD y construir el dominio
+    public static UsuarioId of(Long value) {
+		return value != null
+    			? new UsuarioId(value)
+    			: null;
+	}
+    
+    // Al convertir el dominio para persistir
+    public static Long toPrimitive(UsuarioId value) {
+    	return value != null
+    			? value.value()
+    			: null;
+    }
 }

@@ -15,8 +15,8 @@ import com.finanzas.app.gastos.gastos.application.service.write.EliminarGastoCom
 import com.finanzas.app.gastos.gastos.application.service.write.RegistrarGastoDesdeRecurrenteCommandService;
 import com.finanzas.app.gastos.gastos.application.service.write.RegistrarGastoCommandService;
 import com.finanzas.app.gastos.gastos.application.service.write.VolverRecurrenteCommandService;
+import com.finanzas.app.gastos.gastos.application.dto.GastoResponse;
 import com.finanzas.app.gastos.gastos.presentation.dto.EditarGastoRequest;
-import com.finanzas.app.gastos.gastos.presentation.dto.GastoResponse;
 import com.finanzas.app.gastos.gastos.presentation.dto.RegistrarGastoDesdeRecurrenteRequest;
 import com.finanzas.app.gastos.gastos.presentation.dto.RegistrarGastoRequest;
 import com.finanzas.app.gastos.gastos.presentation.dto.VolverRecurrenteRequest;

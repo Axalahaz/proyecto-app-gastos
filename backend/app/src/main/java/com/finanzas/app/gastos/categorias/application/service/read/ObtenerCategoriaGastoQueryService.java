@@ -3,10 +3,9 @@ package com.finanzas.app.gastos.categorias.application.service.read;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.finanzas.app.gastos.categorias.application.CategoriaGastoApplicationMapper;
 import com.finanzas.app.gastos.categorias.application.CategoriaGastoApplicationQuery;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGasto;
-import com.finanzas.app.gastos.categorias.presentation.dto.CategoriaGastoResponse;
+import com.finanzas.app.gastos.categorias.application.dto.CategoriaGastoResponse;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 
 import lombok.RequiredArgsConstructor;
@@ -17,7 +16,6 @@ import lombok.RequiredArgsConstructor;
 public class ObtenerCategoriaGastoQueryService {
 
 	private final CategoriaGastoApplicationQuery categoriaQuery;
-    private final CategoriaGastoApplicationMapper applicationMapper;
     
     private final UsuarioAutenticado usuarioAutenticado;
 
@@ -29,6 +27,6 @@ public class ObtenerCategoriaGastoQueryService {
     	
     	CategoriaGasto categoria = categoriaQuery.obtenerPorId(categoriaGastoId, usuarioId);
 	    		
-    	return applicationMapper.mapToResponse(categoria);
+    	return CategoriaGastoResponse.from(categoria);
     }
 }

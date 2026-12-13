@@ -1,7 +1,5 @@
 package com.finanzas.app.gastos.recurrentes.infrastructure;
 
-import java.time.LocalDateTime;
-
 import org.springframework.stereotype.Component;
 
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrente;
@@ -14,31 +12,40 @@ import com.finanzas.app.shared.domain.vo.UsuarioId;
 @Component
 public class ConfGastoRecurrenteMapper {
 
+	/**
+     * Convierte el objeto de dominio en una entidad JPA.
+     *
+     * Los Value Objects se convierten a sus valores primitivos
+     * para su persistencia en la base de datos.
+     * Las validaciones de negocio se realizan previamente en el CU.
+     */
     public ConfGastoRecurrenteEntityJPA mapToEntity(ConfGastoRecurrente gastoRecurrente) {
-    	
-    	LocalDateTime fechaModificacion = gastoRecurrente.getFechaModificacion() != null
-    			? gastoRecurrente.getFechaModificacion().value()
-    			: null;
     	
         return ConfGastoRecurrenteEntityJPA.of(
         		gastoRecurrente.getId(),
         		gastoRecurrente.getUsuarioId().value(),
         		gastoRecurrente.getDescripcion().value(), 
         		gastoRecurrente.getCategoriaGastoId().value(),
-        		gastoRecurrente.getPeriodicidad().getFrecuencia(),
-        		gastoRecurrente.getPeriodicidad().getDiaVencimiento(),
-        		gastoRecurrente.getPeriodicidad().getMesVencimiento(),
+        		gastoRecurrente.getPeriodicidad().frecuencia(),
+        		gastoRecurrente.getPeriodicidad().diaVencimiento(),
+        		gastoRecurrente.getPeriodicidad().mesVencimiento(),
         		gastoRecurrente.getEstado(),
         		gastoRecurrente.getFechaCreacion().value(), 
-        		fechaModificacion
+        		Fecha.toPrimitive(gastoRecurrente.getFechaModificacion())
         );
 
     }
 
+    /**
+     * Reconstruye el objeto de dominio a partir de una entidad JPA.
+     *
+     * Los valores primitivos se convierten a sus respectivos Value Objects.
+     * Los atributos obligatorios se construyen mediante sus constructores,
+     * garantizando la validación de sus valores.
+     * Los atributos opcionales utilizan métodos fábrica que permiten
+     * conservar el null cuando no existe un valor en la base de datos.
+     */
     public ConfGastoRecurrente mapToDomain(ConfGastoRecurrenteEntityJPA entity) {
-    	Fecha getFechaModificacion = entity.getFechaModificacion() != null
-    			? new Fecha(entity.getFechaModificacion())
-    			: null;
     	
     	PeriodicidadVO periodicidad = new PeriodicidadVO(
     			entity.getFrecuencia(),
@@ -54,7 +61,7 @@ public class ConfGastoRecurrenteMapper {
     			periodicidad,
     			entity.getEstado(),
     			new Fecha(entity.getFechaCreacion()),
-    			getFechaModificacion
+    			Fecha.of(entity.getFechaModificacion())
     			);
     }
     

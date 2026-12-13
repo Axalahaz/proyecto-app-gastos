@@ -8,13 +8,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.finanzas.app.gastos.categorias.application.contract.CategoriaGastoApplication;
-import com.finanzas.app.gastos.gastos.application.GastoApplicationMapper;
 import com.finanzas.app.gastos.gastos.application.GastoFactory;
+import com.finanzas.app.gastos.gastos.application.dto.GastoResponse;
 import com.finanzas.app.gastos.gastos.domain.Gasto;
-import com.finanzas.app.gastos.gastos.presentation.dto.GastoResponse;
 import com.finanzas.app.gastos.gastos.domain.GastoRepository;
 import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteApplication;
-import com.finanzas.app.gastos.recurrentes.application.contract.data.ConfGastoRecurrenteData;
+import com.finanzas.app.gastos.recurrentes.application.dto.data.ConfGastoRecurrenteData;
 import com.finanzas.app.gastos.recurrentes.domain.EstadoConf;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.Frecuencia;
@@ -39,7 +38,6 @@ public class RegistrarGastoDesdeRecurrenteCommandService {
 	private final CategoriaGastoApplication categoriaApplication;
 
 	private final GastoRepository gastoRepository;
-    private final GastoApplicationMapper gastoApplicationMapper;
     private final GastoFactory gastoFactory;
     
     private final UsuarioAutenticado usuarioAutenticado;
@@ -110,6 +108,6 @@ public class RegistrarGastoDesdeRecurrenteCommandService {
         
         log.info("Gasto Recuerrente {} registrado correctamente de GR", gasto.getId());
         
-        return gastoApplicationMapper.mapToResponse(guardado);
+        return GastoResponse.from(guardado);
     }
 }

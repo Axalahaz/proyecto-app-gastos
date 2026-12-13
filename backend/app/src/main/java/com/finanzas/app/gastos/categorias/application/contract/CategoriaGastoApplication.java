@@ -1,6 +1,6 @@
 package com.finanzas.app.gastos.categorias.application.contract;
 
-import com.finanzas.app.gastos.categorias.application.contract.data.CategoriaGastoData;
+import com.finanzas.app.gastos.categorias.application.dto.data.CategoriaGastoData;
 
 /**
  * Define el contrato público del componente categorías para

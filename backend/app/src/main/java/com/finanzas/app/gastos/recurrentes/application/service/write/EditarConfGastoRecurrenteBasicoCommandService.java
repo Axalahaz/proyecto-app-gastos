@@ -6,11 +6,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.finanzas.app.gastos.categorias.application.contract.CategoriaGastoApplication;
-import com.finanzas.app.gastos.recurrentes.application.ConfGastoRecurrenteApplicationMapper;
 import com.finanzas.app.gastos.recurrentes.application.ConfGastoRecurrenteApplicationQuery;
+import com.finanzas.app.gastos.recurrentes.application.dto.ConfGastoRecurrenteResponse;
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrente;
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrenteRepository;
-import com.finanzas.app.gastos.recurrentes.presentation.dto.ConfGastoRecurrenteResponse;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.vo.CategoriaId;
 import com.finanzas.app.shared.domain.vo.Descripcion;
@@ -27,7 +26,6 @@ public class EditarConfGastoRecurrenteBasicoCommandService {
 
 	private final ConfGastoRecurrenteApplicationQuery confGastoRecurrenteApplicationQuery;
     private final ConfGastoRecurrenteRepository gastoRecurrenteRepository;
-    private final ConfGastoRecurrenteApplicationMapper mapperConf;
     
     private final UsuarioAutenticado usuarioAutenticado;
     
@@ -68,6 +66,6 @@ public class EditarConfGastoRecurrenteBasicoCommandService {
  
         ConfGastoRecurrente actualizado = gastoRecurrenteRepository.guardar(confGastoRecurrente);
 
-        return mapperConf.mapToResponse(actualizado);
+        return ConfGastoRecurrenteResponse.from(actualizado);
     }
 }

@@ -1,4 +1,4 @@
-package com.finanzas.app.gastos.gastos.application.contract.data;
+package com.finanzas.app.gastos.gastos.application.dto.data;
 
 import com.finanzas.app.shared.domain.vo.Money;
 

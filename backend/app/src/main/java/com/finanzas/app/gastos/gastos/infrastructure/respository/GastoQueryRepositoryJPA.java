@@ -10,9 +10,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoMovimientoEvolucionData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoRecurrentePagoEvolucionData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoTotalPorCategoriaData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoMovimientoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoRecurrentePagoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoTotalPorCategoriaData;
 import com.finanzas.app.gastos.gastos.infrastructure.GastoEntityJPA;
 import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
 

@@ -4,12 +4,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.finanzas.app.gastos.categorias.application.contract.CategoriaGastoApplication;
-import com.finanzas.app.gastos.recurrentes.application.ConfGastoRecurrenteApplicationMapper;
 import com.finanzas.app.gastos.recurrentes.application.ConfGastoRecurrenteApplicationQuery;
 import com.finanzas.app.gastos.recurrentes.application.ConfGastoRecurrenteFactory;
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrente;
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrenteRepository;
-import com.finanzas.app.gastos.recurrentes.presentation.dto.ConfGastoRecurrenteResponse;
+import com.finanzas.app.gastos.recurrentes.application.dto.ConfGastoRecurrenteResponse;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.Frecuencia;
 
@@ -24,7 +23,6 @@ public class RegistrarConfGastoRecurrenteCommandService {
 
 	private final ConfGastoRecurrenteApplicationQuery confGastoRecurrenteApplicationQuery;
     private final ConfGastoRecurrenteRepository confGastoRecurrenteRepository;
-    private final ConfGastoRecurrenteApplicationMapper confGastoRecurrenteApplicationMapper;
     private final ConfGastoRecurrenteFactory confGastoRecurrenteFactory;
 
     private final CategoriaGastoApplication categoriaGastoApplication;
@@ -60,6 +58,6 @@ public class RegistrarConfGastoRecurrenteCommandService {
         
         log.info("Configuracion Gasto Recurrente registrado correctamente");
         
-        return confGastoRecurrenteApplicationMapper.mapToResponse(guardado);
+        return ConfGastoRecurrenteResponse.from(guardado);
     }
 }

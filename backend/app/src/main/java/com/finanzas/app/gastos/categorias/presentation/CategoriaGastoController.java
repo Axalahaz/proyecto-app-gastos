@@ -19,7 +19,7 @@ import com.finanzas.app.gastos.categorias.application.service.read.ObtenerCatego
 import com.finanzas.app.gastos.categorias.application.service.write.EditarCategoriaGastoCommandService;
 import com.finanzas.app.gastos.categorias.application.service.write.EliminarCategoriaGastoCommandService;
 import com.finanzas.app.gastos.categorias.application.service.write.RegistrarCategoriaGastoCommandService;
-import com.finanzas.app.gastos.categorias.presentation.dto.CategoriaGastoResponse;
+import com.finanzas.app.gastos.categorias.application.dto.CategoriaGastoResponse;
 import com.finanzas.app.gastos.categorias.presentation.dto.EditarCategoriaGastoRequest;
 import com.finanzas.app.gastos.categorias.presentation.dto.RegistrarCategoriaGastoRequest;
 

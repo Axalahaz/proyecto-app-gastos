@@ -7,9 +7,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.finanzas.app.gastos.categorias.application.contract.CategoriaGastoApplication;
-import com.finanzas.app.gastos.gastos.application.GastoApplicationMapper;
 import com.finanzas.app.gastos.gastos.application.GastoApplicationQuery;
-import com.finanzas.app.gastos.gastos.presentation.dto.GastoResponse;
+import com.finanzas.app.gastos.gastos.application.dto.GastoResponse;
 import com.finanzas.app.gastos.gastos.domain.Gasto;
 import com.finanzas.app.gastos.gastos.domain.GastoRepository;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
@@ -30,7 +29,6 @@ public class EditarGastoCommandService {
 
 	private final GastoApplicationQuery gastoApplicationQuery;
     private final GastoRepository gastoRepository;
-    private final GastoApplicationMapper gastoApplicationMapper;
     
     private final UsuarioAutenticado usuarioAutenticado;
     
@@ -79,6 +77,6 @@ public class EditarGastoCommandService {
         
         Gasto actualizado = gastoRepository.guardar(gasto);
 
-        return gastoApplicationMapper.mapToResponse(actualizado);
+        return GastoResponse.from(actualizado);
     }
 }

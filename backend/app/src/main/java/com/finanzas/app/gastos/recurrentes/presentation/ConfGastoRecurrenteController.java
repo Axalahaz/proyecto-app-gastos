@@ -15,7 +15,7 @@ import com.finanzas.app.gastos.recurrentes.application.service.write.EditarConfG
 import com.finanzas.app.gastos.recurrentes.application.service.write.EditarConfGastoRecurrenteConPeriodicidadCommandService;
 import com.finanzas.app.gastos.recurrentes.application.service.write.EliminarConfGastoRecurrenteCommandService;
 import com.finanzas.app.gastos.recurrentes.application.service.write.RegistrarConfGastoRecurrenteCommandService;
-import com.finanzas.app.gastos.recurrentes.presentation.dto.ConfGastoRecurrenteResponse;
+import com.finanzas.app.gastos.recurrentes.application.dto.ConfGastoRecurrenteResponse;
 import com.finanzas.app.gastos.recurrentes.presentation.dto.EditarConfGastoRecurrenteSinPeriodicidadRequest;
 import com.finanzas.app.gastos.recurrentes.presentation.dto.EditarPeriodicidadRequest;
 import com.finanzas.app.gastos.recurrentes.presentation.dto.RegistrarConfGastoRecurrenteRequest;

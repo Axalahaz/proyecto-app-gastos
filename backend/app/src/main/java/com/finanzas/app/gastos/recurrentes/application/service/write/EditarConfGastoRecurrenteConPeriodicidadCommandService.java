@@ -5,12 +5,11 @@ import java.time.LocalDateTime;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.finanzas.app.gastos.recurrentes.application.ConfGastoRecurrenteApplicationMapper;
 import com.finanzas.app.gastos.recurrentes.application.ConfGastoRecurrenteApplicationQuery;
+import com.finanzas.app.gastos.recurrentes.application.dto.ConfGastoRecurrenteResponse;
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrente;
 import com.finanzas.app.gastos.recurrentes.domain.ConfGastoRecurrenteRepository;
 import com.finanzas.app.gastos.recurrentes.domain.PeriodicidadVO;
-import com.finanzas.app.gastos.recurrentes.presentation.dto.ConfGastoRecurrenteResponse;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.Frecuencia;
 import com.finanzas.app.shared.domain.vo.Fecha;
@@ -24,7 +23,6 @@ public class EditarConfGastoRecurrenteConPeriodicidadCommandService {
 
 	private final ConfGastoRecurrenteApplicationQuery confGastoRecurrenteApplicationQuery;
 	private final ConfGastoRecurrenteRepository confGastoRecurrenteRepository;
-    private final ConfGastoRecurrenteApplicationMapper confGastoRecurrenteApplicationMapper;
     
     private final UsuarioAutenticado usuarioAutenticado;
 
@@ -55,6 +53,6 @@ public class EditarConfGastoRecurrenteConPeriodicidadCommandService {
 
         ConfGastoRecurrente actualizado = confGastoRecurrenteRepository.guardar(confGastoRecurrente);
 
-        return confGastoRecurrenteApplicationMapper.mapToResponse(actualizado);
+        return ConfGastoRecurrenteResponse.from(actualizado);
     }
 }

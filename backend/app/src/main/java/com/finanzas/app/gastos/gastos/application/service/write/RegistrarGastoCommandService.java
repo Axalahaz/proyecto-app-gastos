@@ -6,11 +6,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.finanzas.app.gastos.categorias.application.contract.CategoriaGastoApplication;
-import com.finanzas.app.gastos.gastos.application.GastoApplicationMapper;
 import com.finanzas.app.gastos.gastos.application.GastoFactory;
 import com.finanzas.app.gastos.gastos.domain.Gasto;
 import com.finanzas.app.gastos.gastos.domain.GastoRepository;
-import com.finanzas.app.gastos.gastos.presentation.dto.GastoResponse;
+import com.finanzas.app.gastos.gastos.application.dto.GastoResponse;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 
 import lombok.RequiredArgsConstructor;
@@ -30,7 +29,6 @@ public class RegistrarGastoCommandService {
 	private final CategoriaGastoApplication categoriaApplication;
 	
     private final GastoRepository gastoRepository;
-    private final GastoApplicationMapper gastoApplicationMapper;
     private final GastoFactory gastoFactory;
     
     private final UsuarioAutenticado usuarioAutenticado;
@@ -59,6 +57,6 @@ public class RegistrarGastoCommandService {
         
         log.info("Gasto {} registrado correctamente", gasto.getId());
         
-        return gastoApplicationMapper.mapToResponse(guardado);
+        return GastoResponse.from(guardado);
     }
 }

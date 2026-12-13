@@ -3,11 +3,10 @@ package com.finanzas.app.gastos.categorias.application.service.write;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.finanzas.app.gastos.categorias.application.CategoriaGastoApplicationMapper;
 import com.finanzas.app.gastos.categorias.application.CategoriaGastoApplicationQuery;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGasto;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGastoRepository;
-import com.finanzas.app.gastos.categorias.presentation.dto.CategoriaGastoResponse;
+import com.finanzas.app.gastos.categorias.application.dto.CategoriaGastoResponse;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 
 import lombok.RequiredArgsConstructor;
@@ -22,7 +21,6 @@ public class EditarCategoriaGastoCommandService {
 	private final CategoriaGastoApplicationQuery categoriaQuery;
 
     private final CategoriaGastoRepository categoriaRepository;
-    private final CategoriaGastoApplicationMapper categoriaMapper;
     
     private final UsuarioAutenticado usuarioAutenticado;
 
@@ -45,6 +43,6 @@ public class EditarCategoriaGastoCommandService {
         
         log.info("Categoria Gasto editado correctamente");
         
-        return categoriaMapper.mapToResponse(guardada);
+        return CategoriaGastoResponse.from(guardada);
     }
 }

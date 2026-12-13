@@ -1,7 +1,5 @@
 package com.finanzas.app.gastos.gastos.infrastructure;
 
-import java.time.LocalDateTime;
-
 import org.springframework.stereotype.Component;
 
 import com.finanzas.app.gastos.gastos.domain.Gasto;
@@ -14,15 +12,14 @@ import com.finanzas.app.shared.domain.vo.UsuarioId;
 @Component
 public class GastoMapper {
 
+	/**
+     * Convierte el objeto de dominio en una entidad JPA.
+     *
+     * Los Value Objects se convierten a sus valores primitivos
+     * para su persistencia en la base de datos.
+     * Las validaciones de negocio se realizan previamente en el CU.
+     */
     public GastoEntityJPA mapToEntity(Gasto gasto) {
-    	
-    	LocalDateTime fechaModificacion = gasto.getFechaModificacion() != null
-    			? gasto.getFechaModificacion().value()
-    			: null;
-
-    	LocalDateTime fechaPagoRecurrente = gasto.getFechaPagoRecurrente() != null
-    			? gasto.getFechaPagoRecurrente().value()
-    			: null;
     	
         return GastoEntityJPA.of(
         		gasto.getId(),
@@ -30,8 +27,8 @@ public class GastoMapper {
         		gasto.getImporte().value(),
         		gasto.getDescripcion().value(), 
         		gasto.getFechaCreacion().value(), 
-        		fechaModificacion,
-        		fechaPagoRecurrente, 
+        		Fecha.toPrimitive(gasto.getFechaModificacion()),
+        		Fecha.toPrimitive(gasto.getFechaPagoRecurrente()), 
         		gasto.getEstado(),
         		gasto.getCategoriaGastoId().value(),
         		gasto.getConfGastoRecurrenteId()
@@ -39,14 +36,16 @@ public class GastoMapper {
 
     }
 
+    /**
+     * Reconstruye el objeto de dominio a partir de una entidad JPA.
+     *
+     * Los valores primitivos se convierten a sus respectivos Value Objects.
+     * Los atributos obligatorios se construyen mediante sus constructores,
+     * garantizando la validación de sus valores.
+     * Los atributos opcionales utilizan métodos fábrica que permiten
+     * conservar el null cuando no existe un valor en la base de datos.
+     */
     public Gasto mapToDomain(GastoEntityJPA entity) {
-    	Fecha fechaModificacion = entity.getFechaModificacion() != null
-    			? new Fecha(entity.getFechaModificacion())
-    			: null;
-
-    	Fecha fechaPagoRecurrente = entity.getFechaPagoRecurrente() != null
-    			? new Fecha(entity.getFechaPagoRecurrente())
-    			: null;
     	
     	return Gasto.reconstruir(
     			entity.getId(),
@@ -54,8 +53,8 @@ public class GastoMapper {
     			new Money(entity.getImporte()),
     			new Descripcion(entity.getDescripcion()),
     			new Fecha(entity.getFechaCreacion()),
-    			fechaModificacion,
-    			fechaPagoRecurrente,
+    			Fecha.of(entity.getFechaModificacion()),
+    			Fecha.of(entity.getFechaPagoRecurrente()),
     			entity.getEstado(),
     			new CategoriaId(entity.getCategoriaGastoId()),
     			entity.getConfGastoRecurrenteId()

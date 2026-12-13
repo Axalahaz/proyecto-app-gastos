@@ -5,10 +5,9 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.finanzas.app.gastos.categorias.application.CategoriaGastoApplicationMapper;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGasto;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGastoRepository;
-import com.finanzas.app.gastos.categorias.presentation.dto.CategoriaGastoResponse;
+import com.finanzas.app.gastos.categorias.application.dto.CategoriaGastoResponse;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 
 import lombok.RequiredArgsConstructor;
@@ -24,7 +23,6 @@ import lombok.RequiredArgsConstructor;
 public class ListarTodosCategoriasGastosQueryService {
 
 	private final CategoriaGastoRepository repository;
-    private final CategoriaGastoApplicationMapper categoriaGastoMapper;
     
     private final UsuarioAutenticado usuarioAutenticado;
 
@@ -36,7 +34,7 @@ public class ListarTodosCategoriasGastosQueryService {
 
         return lista
         		.stream()
-                .map(categoriaGastoMapper::mapToResponse)
+                .map(CategoriaGastoResponse::from)
                 .toList();
     }
 }

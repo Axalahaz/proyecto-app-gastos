@@ -1,4 +1,4 @@
-package com.finanzas.app.gastos.recurrentes.application.contract.data;
+package com.finanzas.app.gastos.recurrentes.application.dto.data;
 
 import com.finanzas.app.gastos.recurrentes.domain.EstadoConf;
 import com.finanzas.app.shared.domain.enums.Frecuencia;

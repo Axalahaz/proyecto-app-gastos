@@ -5,10 +5,9 @@ import java.time.LocalDateTime;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.finanzas.app.gastos.categorias.application.CategoriaGastoApplicationMapper;
+import com.finanzas.app.gastos.categorias.application.dto.CategoriaGastoResponse;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGasto;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGastoRepository;
-import com.finanzas.app.gastos.categorias.presentation.dto.CategoriaGastoResponse;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.TipoObjeto;
 import com.finanzas.app.shared.domain.vo.Fecha;
@@ -23,7 +22,6 @@ import lombok.RequiredArgsConstructor;
 public class RegistrarCategoriaGastoCommandService {
 
 	private final CategoriaGastoRepository categoriaRepository;
-    private final CategoriaGastoApplicationMapper categoriaMapper;
 
     private final UsuarioAutenticado usuarioAutenticado;
     
@@ -50,6 +48,6 @@ public class RegistrarCategoriaGastoCommandService {
 
     	CategoriaGasto guardada = categoriaRepository.guardar(categoria);
         
-        return categoriaMapper.mapToResponse(guardada);
+        return CategoriaGastoResponse.from(guardada);
     }
 }

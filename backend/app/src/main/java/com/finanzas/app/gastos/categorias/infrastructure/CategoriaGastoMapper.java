@@ -9,9 +9,15 @@ import com.finanzas.app.shared.domain.vo.UsuarioId;
 @Component
 public class CategoriaGastoMapper {
 
-    public CategoriaGastoEntityJPA mapToEntity(
-    		CategoriaGasto categoriaGasto
-    		) {
+	/**
+     * Convierte el objeto de dominio en una entidad JPA.
+     *
+     * Los Value Objects se convierten a sus valores primitivos
+     * para su persistencia en la base de datos.
+     * Las validaciones de negocio se realizan previamente en el CU.
+     */
+    public CategoriaGastoEntityJPA mapToEntity(CategoriaGasto categoriaGasto) {
+    	
     	return CategoriaGastoEntityJPA.of(
     			categoriaGasto.getId(),
     			categoriaGasto.getUsuarioId().value(),
@@ -21,14 +27,20 @@ public class CategoriaGastoMapper {
     			);
     }
 
+    /**
+     * Reconstruye el objeto de dominio a partir de una entidad JPA.
+     *
+     * Los valores primitivos se convierten a sus respectivos Value Objects.
+     * Los atributos obligatorios se construyen mediante sus constructores,
+     * garantizando la validación de sus valores.
+     * Los atributos opcionales utilizan métodos fábrica que permiten
+     * conservar el null cuando no existe un valor en la base de datos.
+     */
     public CategoriaGasto mapToDomain(CategoriaGastoEntityJPA entity) {
-    	UsuarioId usuarioId = entity.getUsuarioId() != null
-    	        ? new UsuarioId(entity.getUsuarioId())
-    	        : null;
     	
     	return CategoriaGasto.reconstruir(
     			entity.getId(),
-    			usuarioId,
+    			UsuarioId.of(entity.getUsuarioId()),
     			entity.getNombre(),
     			entity.getTipo(),
     			new Fecha(entity.getFechaCreacion())

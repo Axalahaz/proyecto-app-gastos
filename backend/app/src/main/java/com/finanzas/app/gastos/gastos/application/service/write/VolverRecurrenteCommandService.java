@@ -5,11 +5,10 @@ import java.time.LocalDateTime;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.finanzas.app.gastos.gastos.application.GastoApplicationMapper;
 import com.finanzas.app.gastos.gastos.application.GastoApplicationQuery;
+import com.finanzas.app.gastos.gastos.application.dto.GastoResponse;
 import com.finanzas.app.gastos.gastos.domain.Gasto;
 import com.finanzas.app.gastos.gastos.domain.GastoRepository;
-import com.finanzas.app.gastos.gastos.presentation.dto.GastoResponse;
 import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteApplication;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.Frecuencia;
@@ -25,7 +24,6 @@ public class VolverRecurrenteCommandService {
 
 	private final GastoApplicationQuery gastoApplicationQuery;
 	private final GastoRepository gastoRepository;
-    private final GastoApplicationMapper gastoApplicationMapper;
     
     private final ConfGastoRecurrenteApplication confGastoRecurrenteApplication;
     
@@ -75,6 +73,6 @@ public class VolverRecurrenteCommandService {
 
         Gasto actualizado = gastoRepository.guardar(gasto);
 
-        return gastoApplicationMapper.mapToResponse(actualizado);
+        return GastoResponse.from(actualizado);
     }
 }
