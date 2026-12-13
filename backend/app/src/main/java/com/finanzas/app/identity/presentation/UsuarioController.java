@@ -10,7 +10,7 @@ import com.finanzas.app.identity.application.service.usuario.ObtenerUsuarioActua
 import com.finanzas.app.identity.application.service.usuario.password.CambiarPasswordService;
 import com.finanzas.app.identity.presentation.dto.CambiarPasswordRequest;
 import com.finanzas.app.identity.presentation.dto.ModificarUsuarioRequest;
-import com.finanzas.app.identity.presentation.dto.UsuarioResponse;
+import com.finanzas.app.identity.application.dto.UsuarioResponse;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

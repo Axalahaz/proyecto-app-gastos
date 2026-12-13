@@ -14,7 +14,7 @@ import com.finanzas.app.identity.application.service.usuario.password.SolicitarR
 
 import com.finanzas.app.identity.domain.Usuario;
 import com.finanzas.app.identity.presentation.dto.LoginRequest;
-import com.finanzas.app.identity.presentation.dto.LoginResponse;
+import com.finanzas.app.identity.application.dto.LoginResponse;
 import com.finanzas.app.identity.presentation.dto.RecuperarPasswordRequest;
 import com.finanzas.app.identity.presentation.dto.RegistrarUsuarioRequest;
 import com.finanzas.app.identity.presentation.dto.ResetPasswordRequest;

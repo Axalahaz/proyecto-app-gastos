@@ -1,4 +1,4 @@
-package com.finanzas.app.identity.presentation.dto;
+package com.finanzas.app.identity.application.dto;
 
 public record LoginResponse (	
 	String token
