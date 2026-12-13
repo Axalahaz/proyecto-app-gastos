@@ -27,10 +27,4 @@ public record Money(BigDecimal value) {
             );
         }
     }
-	
-	public Money map(BigDecimal value) {
-		return value != null
-				? new Money(value)
-						: null;
-	}
 }

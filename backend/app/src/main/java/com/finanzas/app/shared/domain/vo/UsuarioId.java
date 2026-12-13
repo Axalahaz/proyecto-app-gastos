@@ -20,7 +20,7 @@ public record UsuarioId(Long value) {
     			: null;
 	}
     
-    // Al convertir el dominio para persistir
+    // Al convertir el dominio para persistir o transformar a Response
     public static Long toPrimitive(UsuarioId value) {
     	return value != null
     			? value.value()

@@ -41,7 +41,7 @@ public record Fecha(LocalDateTime value) {
     			: null;
 	}
 
-    // Al convertir el dominio para persistir
+    // Al convertir el dominio para persistir o transformar a Response
     public static LocalDateTime toPrimitive(Fecha fecha) {
     	return fecha != null
     			? fecha.value()

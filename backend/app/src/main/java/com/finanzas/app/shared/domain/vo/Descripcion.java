@@ -15,10 +15,4 @@ public record Descripcion(String value) {
     	
     	value = value.trim();
     }
-    
-    public Descripcion map(String value) {
-		return value != null
-				? new Descripcion(value)
-						: null;
-	}
 }
