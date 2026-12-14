@@ -11,9 +11,9 @@ import com.finanzas.app.balanceYEstadisticas.estadisticas.application.dto.gastos
 import com.finanzas.app.balanceYEstadisticas.estadisticas.domain.EstadisticasGastoQueryRepository;
 import com.finanzas.app.gastos.categorias.application.contract.CategoriaGastoApplication;
 import com.finanzas.app.gastos.gastos.application.contract.GastoApplication;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoMovimientoEvolucionData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoRecurrentePagoEvolucionData;
-import com.finanzas.app.gastos.gastos.application.contract.data.GastoTotalPorCategoriaData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoMovimientoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoRecurrentePagoEvolucionData;
+import com.finanzas.app.gastos.gastos.application.dto.data.GastoTotalPorCategoriaData;
 import com.finanzas.app.gastos.recurrentes.application.contract.ConfGastoRecurrenteApplication;
 
 import lombok.RequiredArgsConstructor;
@@ -43,9 +43,9 @@ public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQu
 		List<GastoTotalPorCategoriaDto> response = lista.stream()
 				.map(categoria -> 
 					new GastoTotalPorCategoriaDto(
-						categoria.categoriaId().value(),
-						categoriaGastoApplication.obtenerDatos(categoria.categoriaId().value(), usuarioId).nombre(),
-						categoria.total().value()
+						categoria.categoriaId(),
+						categoriaGastoApplication.obtenerDatos(categoria.categoriaId(), usuarioId).nombre(),
+						categoria.total()
 						) 
 				)
 				.toList(); 
@@ -72,9 +72,9 @@ public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQu
 				.map(gasto -> 
 				new GastoMovimientoEvolucionDto(
 						gasto.id(),
-						gasto.descripcion().value(),
-						gasto.fechaCreacion().value(),
-						gasto.importe().value()
+						gasto.descripcion(),
+						gasto.fechaCreacion(),
+						gasto.importe()
 						)
 				)
 				.toList();
@@ -99,10 +99,14 @@ public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQu
 				.map(pago -> 
 				new GastoRecurrentePagoEvolucionDto(
 						pago.idConfiguracion(),
-						confGastoRecurrenteApplication.obtenerDatos(pago.idConfiguracion(), usuarioId).descripcion().value(),
-						pago.fechaPagoRecurrente().value(),
-						pago.importe().value(),
-						confGastoRecurrenteApplication.obtenerDatos(pago.idConfiguracion(), usuarioId).estado().name()
+						confGastoRecurrenteApplication.obtenerDatos(
+								pago.idConfiguracion(), usuarioId
+							).descripcion(),
+						pago.fechaPagoRecurrente(),
+						pago.importe(),
+						confGastoRecurrenteApplication.obtenerDatos(
+								pago.idConfiguracion(), usuarioId
+							).estado()
 						)
 				)
 				.toList();
