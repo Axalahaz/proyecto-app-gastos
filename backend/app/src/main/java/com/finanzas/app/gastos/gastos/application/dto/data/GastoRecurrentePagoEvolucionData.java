@@ -6,6 +6,6 @@ import java.time.LocalDateTime;
 public record GastoRecurrentePagoEvolucionData(
 		Long id,
 	    Long idConfiguracion,
-	    LocalDateTime fechaPagoRecurrente,
+	    LocalDateTime fechaVencimientoRecurrente,
 	    BigDecimal importe
 	) {}

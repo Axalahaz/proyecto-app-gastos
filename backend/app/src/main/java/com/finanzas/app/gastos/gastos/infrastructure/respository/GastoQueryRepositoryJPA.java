@@ -34,8 +34,8 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 			FROM GastoEntityJPA g
 			WHERE g.usuarioId = :usuarioId
 				AND g.estado = :filtroEstadoMov
-				AND g.fechaCreacion >= :fechaInicio
-				AND g.fechaCreacion < :fechafin
+				AND g.fechaPago >= :fechaInicio
+				AND g.fechaPago < :fechafin
 			""")
 	GastoResumenData obtenerResumenGasto(
 			@Param("usuarioId") Long usuarioId,
@@ -58,8 +58,8 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 	    FROM GastoEntityJPA g
 	    WHERE g.usuarioId = :usuarioId
 	        AND g.estado = :estado
-	        AND g.fechaCreacion >= :fechaInicio
-	        AND g.fechaCreacion < :fechaFin
+	        AND g.fechaPago >= :fechaInicio
+	        AND g.fechaPago < :fechaFin
 	    GROUP BY g.categoriaGastoId
 	    ORDER BY g.categoriaGastoId ASC
 	    """)
@@ -76,15 +76,15 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 		SELECT new com.finanzas.app.gastos.gastos.application.dto.data.GastoMovimientoEvolucionData(
 			    g.id, 
 			    g.descripcion, 
-			    g.fechaCreacion, 
+			    g.fechaPago, 
 			    g.importe
 		    )
 		    FROM GastoEntityJPA g
 		    WHERE g.usuarioId = :usuarioId 
 		    	AND g.estado = :filtroEstadoMov
-		    	AND g.fechaCreacion >= :fechaInicio
-		    	AND g.fechaCreacion < :fechaFin
-		    ORDER BY g.fechaCreacion ASC
+		    	AND g.fechaPago >= :fechaInicio
+		    	AND g.fechaPago < :fechaFin
+		    ORDER BY g.fechaPago ASC
 		    """)
 	List<GastoMovimientoEvolucionData> obtenerGastosPorPeriodo(
 		@Param("usuarioId") Long usuarioId,
@@ -101,16 +101,16 @@ public interface GastoQueryRepositoryJPA extends JpaRepository<GastoEntityJPA, L
 		SELECT new com.finanzas.app.gastos.gastos.application.dto.data.GastoRecurrentePagoEvolucionData(
 				g.id,
 			    g.confGastoRecurrenteId,
-	            g.fechaPagoRecurrente,
+	            g.fechaVencimientoRecurrente,
 	            g.importe
 	        )
 			FROM GastoEntityJPA g
 			WHERE g.usuarioId = :usuarioId 
 				AND g.confGastoRecurrenteId IS NOT NULL
 				AND g.estado = :filtroEstadoMov
-				AND g.fechaPagoRecurrente >= :fechaInicio
-				AND g.fechaPagoRecurrente < :fechaFin
-			ORDER BY g.fechaPagoRecurrente ASC
+				AND g.fechaVencimientoRecurrente >= :fechaInicio
+				AND g.fechaVencimientoRecurrente < :fechaFin
+			ORDER BY g.fechaVencimientoRecurrente ASC
 			""")
 	List<GastoRecurrentePagoEvolucionData> obtenerPagosRecurrentesPorPeriodo(
 			@Param("usuarioId") Long usuarioId,

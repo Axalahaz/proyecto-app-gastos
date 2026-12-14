@@ -6,6 +6,6 @@ import java.time.LocalDateTime;
 public record GastoMovimientoEvolucionData(
 		Long id,
 		String descripcion,
-		LocalDateTime fechaCreacion,
+		LocalDateTime fechaPago,
 	    BigDecimal importe
 	) {}

@@ -73,7 +73,7 @@ public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQu
 				new GastoMovimientoEvolucionDto(
 						gasto.id(),
 						gasto.descripcion(),
-						gasto.fechaCreacion(),
+						gasto.fechaPago(),
 						gasto.importe()
 						)
 				)
@@ -102,7 +102,7 @@ public class EstadisticasGastoQueryRepositoryImpl implements EstadisticasGastoQu
 						confGastoRecurrenteApplication.obtenerDatos(
 								pago.idConfiguracion(), usuarioId
 							).descripcion(),
-						pago.fechaPagoRecurrente(),
+						pago.fechaVencimientoRecurrente(),
 						pago.importe(),
 						confGastoRecurrenteApplication.obtenerDatos(
 								pago.idConfiguracion(), usuarioId
