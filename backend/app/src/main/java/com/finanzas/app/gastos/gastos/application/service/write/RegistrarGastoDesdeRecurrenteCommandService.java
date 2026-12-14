@@ -54,19 +54,19 @@ public class RegistrarGastoDesdeRecurrenteCommandService {
     	ConfGastoRecurrenteData confGastoRecurrente = confGastoRecurrenteApplication
     			.obtenerDatos(confGastoRecurrenteId, usuarioId);
 
-    	if(confGastoRecurrente.estado() == EstadoConf.INACTIVA) {
+    	if(EstadoConf.valueOf(confGastoRecurrente.estado()) == EstadoConf.INACTIVA) {
     		throw new ConflictException(
             		"No se puede operar sobre una recurrencia inactiva");
     	}
 
     	// Verificar existencia de categoria
-    	categoriaApplication.existePorId(confGastoRecurrente.categoriaGastoId().value(), usuarioId);
+    	categoriaApplication.existePorId(confGastoRecurrente.categoriaGastoId(), usuarioId);
 
     	// Comprobar si ya existe un gasto para la fecha seleccionada de pago
     	LocalDate fechaSeleccionada = fechaPagoRecurrente.toLocalDate();
     	LocalDateTime fechaInicio;
     	LocalDateTime fechaFin;
-    	Frecuencia frecuencia = confGastoRecurrente.frecuencia();
+    	Frecuencia frecuencia = Frecuencia.valueOf(confGastoRecurrente.frecuencia());
     	
     	switch (frecuencia) {
 	    	case MENSUAL -> {
@@ -98,9 +98,9 @@ public class RegistrarGastoDesdeRecurrenteCommandService {
         Gasto gasto = gastoFactory.crear(
         		usuarioId,
         		importe,
-                confGastoRecurrente.descripcion().value(),
+                confGastoRecurrente.descripcion(),
                 fechaPagoRecurrente,
-                confGastoRecurrente.categoriaGastoId().value(),
+                confGastoRecurrente.categoriaGastoId(),
                 confGastoRecurrente.id()
         );
 

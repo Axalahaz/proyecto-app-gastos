@@ -38,7 +38,7 @@ public class CategoriaGastoApplicationService implements CategoriaGastoApplicati
 		
 		CategoriaGastoData data = new CategoriaGastoData(
 				categoria.getId(),
-				categoria.getUsuarioId(),
+				categoria.getUsuarioId().value(),
 				categoria.getNombre()
 		);
 		

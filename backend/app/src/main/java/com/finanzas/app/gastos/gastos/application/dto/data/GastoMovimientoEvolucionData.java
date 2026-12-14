@@ -1,12 +1,11 @@
 package com.finanzas.app.gastos.gastos.application.dto.data;
 
-import com.finanzas.app.shared.domain.vo.Descripcion;
-import com.finanzas.app.shared.domain.vo.Fecha;
-import com.finanzas.app.shared.domain.vo.Money;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 public record GastoMovimientoEvolucionData(
 		Long id,
-		Descripcion descripcion,
-	    Fecha fechaCreacion,
-	    Money importe
+		String descripcion,
+		LocalDateTime fechaCreacion,
+	    BigDecimal importe
 	) {}

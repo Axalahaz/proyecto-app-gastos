@@ -8,9 +8,9 @@ public record BalanceGastosResponse(
     LocalDateTime fechaInicio,
     LocalDateTime fechaFin,
     
-    long cantidadActivos,
+    Long cantidadActivos,
     BigDecimal totalActivos,
     
-    long cantidadAnulados,
+    Long cantidadAnulados,
     BigDecimal totalAnulados
 ) {}

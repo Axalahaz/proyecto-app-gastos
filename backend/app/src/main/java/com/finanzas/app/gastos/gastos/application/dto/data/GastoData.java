@@ -1,15 +1,11 @@
 package com.finanzas.app.gastos.gastos.application.dto.data;
 
-import com.finanzas.app.shared.domain.vo.CategoriaId;
-import com.finanzas.app.shared.domain.vo.Descripcion;
-import com.finanzas.app.shared.domain.vo.UsuarioId;
-
 public record GastoData(
 		
     Long id,
-    UsuarioId usuarioId,
-    Descripcion descripcion,
-    CategoriaId categoriaGastoId,
+    Long usuarioId,
+    String descripcion,
+    Long categoriaGastoId,
     Long confGastoRecurrenteId
     
 ) {}

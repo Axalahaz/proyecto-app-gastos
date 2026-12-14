@@ -46,10 +46,10 @@ public class GastoApplicationService implements GastoApplication {
 		Gasto gasto = gastoApplicationQuery.obtenerPorId(gastoId, usuarioId);
 		
 		return new GastoData(
-				gasto.getId(),
-				gasto.getUsuarioId(),
-				gasto.getDescripcion(),
-				gasto.getCategoriaGastoId(),
+				gasto.getId().longValue(),
+				gasto.getUsuarioId().value(),
+				gasto.getDescripcion().value(),
+				gasto.getCategoriaGastoId().value(),
 				gasto.getConfGastoRecurrenteId()
 				);
 	}

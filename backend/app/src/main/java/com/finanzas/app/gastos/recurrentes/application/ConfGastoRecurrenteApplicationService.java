@@ -71,13 +71,13 @@ public class ConfGastoRecurrenteApplicationService implements ConfGastoRecurrent
 
         return new ConfGastoRecurrenteData(
             confGastoRecurrente.getId(),
-            confGastoRecurrente.getUsuarioId(),
-        	confGastoRecurrente.getDescripcion(),
-            confGastoRecurrente.getCategoriaGastoId(),
-            confGastoRecurrente.getPeriodicidad().frecuencia(),
+            confGastoRecurrente.getUsuarioId().value(),
+        	confGastoRecurrente.getDescripcion().value(),
+            confGastoRecurrente.getCategoriaGastoId().value(),
+            confGastoRecurrente.getPeriodicidad().frecuencia().name(),
             confGastoRecurrente.getPeriodicidad().diaVencimiento(),
             confGastoRecurrente.getPeriodicidad().mesVencimiento(),
-            confGastoRecurrente.getEstado()
+            confGastoRecurrente.getEstado().name()
         );
     }
     
