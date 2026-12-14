@@ -22,9 +22,9 @@ public class Gasto {
     private UsuarioId usuarioId;
     private Money importe;
     private Descripcion descripcion;
-    private Fecha fechaCreacion;
+    private Fecha fechaPago;
     private Fecha fechaModificacion;
-    private Fecha fechaPagoRecurrente;
+    private Fecha fechaVencimientoRecurrente;
     private EstadoMovimiento estado;
     private CategoriaId categoriaGastoId;
     private Long confGastoRecurrenteId;
@@ -37,9 +37,9 @@ public class Gasto {
     	    UsuarioId  usuarioId,
     	    Money importe, 
     	    Descripcion descripcion, 
-    	    Fecha fechaCreacion,
+    	    Fecha fechaPago,
     	    Fecha fechaModificacion,
-    	    Fecha fechaPagoRecurrente,
+    	    Fecha fechaVencimientoRecurrente,
     	    EstadoMovimiento estado,
     	    CategoriaId categoriaGastoId,
     	    Long confGastoRecurrenteId
@@ -49,9 +49,9 @@ public class Gasto {
         this.usuarioId = usuarioId;
         this.importe = importe;
         this.descripcion = descripcion;
-        this.fechaCreacion = fechaCreacion;
+        this.fechaPago = fechaPago;
         this.fechaModificacion = fechaModificacion;
-        this.fechaPagoRecurrente = fechaPagoRecurrente;
+        this.fechaVencimientoRecurrente = fechaVencimientoRecurrente;
         this.estado = estado;
         this.categoriaGastoId = categoriaGastoId;
         this.confGastoRecurrenteId = confGastoRecurrenteId;
@@ -64,8 +64,8 @@ public class Gasto {
     		UsuarioId usuarioId,
     		Money importe, 
     		Descripcion descripcion,
-    	    Fecha fechaCreacion,
-    	    Fecha fechaPagoRecurrente,
+    	    Fecha fechaPago,
+    	    Fecha fechaVencimientoRecurrente,
     	    CategoriaId categoriaGastoId,
     	    Long confGastoRecurrenteId
     	) {
@@ -75,9 +75,9 @@ public class Gasto {
     			usuarioId,
     			importe, 
     			descripcion, 
-    			fechaCreacion,
+    			fechaPago,
     			null,
-    			fechaPagoRecurrente,
+    			fechaVencimientoRecurrente,
     			EstadoMovimiento.ACTIVO,
     			categoriaGastoId, 
     			confGastoRecurrenteId
@@ -92,9 +92,9 @@ public class Gasto {
             UsuarioId usuarioId,
             Money importe,
             Descripcion descripcion,
-            Fecha fechaCreacion,
+            Fecha fechaPago,
             Fecha fechaModificacion,
-            Fecha fechaPagoRecurrente,
+            Fecha fechaVencimientoRecurrente,
             EstadoMovimiento estado,
             CategoriaId categoriaGastoId,
             Long confGastoRecurrenteId
@@ -105,9 +105,9 @@ public class Gasto {
                 usuarioId,
                 importe,
                 descripcion,
-                fechaCreacion,
+                fechaPago,
                 fechaModificacion,
-                fechaPagoRecurrente,
+                fechaVencimientoRecurrente,
                 estado,
                 categoriaGastoId,
                 confGastoRecurrenteId
@@ -175,7 +175,7 @@ public class Gasto {
     	validarNoAsociadoConfGastoRecurrente();
     	this.confGastoRecurrenteId = nuevoConfGastoRecurrenteId;
     	this.fechaModificacion = modificacionPago;
-    	this.fechaPagoRecurrente = modificacionPago;
+    	this.fechaVencimientoRecurrente = modificacionPago;
     }
     
     public boolean esRecurrente() {
@@ -209,10 +209,10 @@ public class Gasto {
     
     public void validarEliminacion(LocalDateTime tiempoActual) {
     	validarEstadoActivo();
-    	LocalDateTime fechaCreacion = this.fechaCreacion.value();
+    	LocalDateTime fechaPago = this.fechaPago.value();
     	
-    	if (tiempoActual.isBefore(fechaCreacion)
-                || tiempoActual.isAfter(fechaCreacion.plusHours(1))) {
+    	if (tiempoActual.isBefore(fechaPago)
+                || tiempoActual.isAfter(fechaPago.plusHours(1))) {
             throw new ConflictException(
                     "Solo se pueden eliminar gastos dentro de la primera hora desde su creación"
             );

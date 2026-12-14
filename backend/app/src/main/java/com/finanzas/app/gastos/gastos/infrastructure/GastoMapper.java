@@ -26,9 +26,9 @@ public class GastoMapper {
         		gasto.getUsuarioId().value(),
         		gasto.getImporte().value(),
         		gasto.getDescripcion().value(), 
-        		gasto.getFechaCreacion().value(), 
+        		gasto.getFechaPago().value(), 
         		Fecha.toPrimitive(gasto.getFechaModificacion()),
-        		Fecha.toPrimitive(gasto.getFechaPagoRecurrente()), 
+        		Fecha.toPrimitive(gasto.getFechaVencimientoRecurrente()), 
         		gasto.getEstado(),
         		gasto.getCategoriaGastoId().value(),
         		gasto.getConfGastoRecurrenteId()
@@ -52,9 +52,9 @@ public class GastoMapper {
     			new UsuarioId(entity.getUsuarioId()),
     			new Money(entity.getImporte()),
     			new Descripcion(entity.getDescripcion()),
-    			new Fecha(entity.getFechaCreacion()),
+    			new Fecha(entity.getFechaPago()),
     			Fecha.of(entity.getFechaModificacion()),
-    			Fecha.of(entity.getFechaPagoRecurrente()),
+    			Fecha.of(entity.getFechaVencimientoRecurrente()),
     			entity.getEstado(),
     			new CategoriaId(entity.getCategoriaGastoId()),
     			entity.getConfGastoRecurrenteId()

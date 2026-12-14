@@ -25,9 +25,9 @@ public record GastoResponse(
     			gasto.getUsuarioId().value(), 
     			gasto.getImporte().value(),
         		gasto.getDescripcion().value(), 
-        		gasto.getFechaCreacion().value(),
+        		gasto.getFechaPago().value(),
         		Fecha.toPrimitive(gasto.getFechaModificacion()),
-        		Fecha.toPrimitive(gasto.getFechaPagoRecurrente()),
+        		Fecha.toPrimitive(gasto.getFechaVencimientoRecurrente()),
                 gasto.getEstado().name(),
                 gasto.getCategoriaGastoId().value(),
     			gasto.getConfGastoRecurrenteId()

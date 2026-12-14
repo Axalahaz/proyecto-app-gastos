@@ -25,12 +25,12 @@ import lombok.NoArgsConstructor;
 	    name = "gastos",
 	    indexes = {
 	        @Index(
-	            name = "idx_gasto_categoria",
+	            name = "idx_gasto_categoria_id",
 	            columnList = "categoria_gasto_id"
 	        ),
 	        @Index(
-	                name = "idx_gasto_fecha",
-	                columnList = "fecha_creacion"
+	                name = "idx_gasto_fecha_pago",
+	                columnList = "fecha_pago"
 	            )
 	    }
 	)
@@ -49,14 +49,14 @@ public class GastoEntityJPA {
 	@Column(nullable = false)
 	private String descripcion; 
 	
-    @Column(name = "fecha_creacion", nullable = false)
-    private LocalDateTime fechaCreacion;
+    @Column(name = "fecha_pago", nullable = false)
+    private LocalDateTime fechaPago;
 
     @Column(name = "fecha_modificacion")
     private LocalDateTime fechaModificacion;
     
-    @Column(name = "fecha_pago_recurrente")
-    private LocalDateTime fechaPagoRecurrente;
+    @Column(name = "fecha_vencimiento_recurrente")
+    private LocalDateTime fechaVencimientoRecurrente;
     
     @Enumerated(EnumType.STRING)
     @Column(name = "estado_movimiento", nullable = false)
@@ -76,9 +76,9 @@ public class GastoEntityJPA {
     		Long usuarioId,
     		BigDecimal importe,
     		String descripcion,
-    		LocalDateTime fechaCreacion,
+    		LocalDateTime fechaPago,
     		LocalDateTime fechaModificacion,
-    		LocalDateTime fechaPagoRecurrente,
+    		LocalDateTime fechaVencimientoRecurrente,
     		EstadoMovimiento estado,
     		Long categoriaGastoId,
     		Long confGastoRecurrenteId
@@ -89,9 +89,9 @@ public class GastoEntityJPA {
     	entity.usuarioId = usuarioId;
     	entity.importe = importe;
     	entity.descripcion = descripcion;
-    	entity.fechaCreacion = fechaCreacion;
+    	entity.fechaPago = fechaPago;
     	entity.fechaModificacion = fechaModificacion;
-    	entity.fechaPagoRecurrente = fechaPagoRecurrente;
+    	entity.fechaVencimientoRecurrente = fechaVencimientoRecurrente;
     	entity.estado = estado;
     	entity.categoriaGastoId = categoriaGastoId;
     	entity.confGastoRecurrenteId = confGastoRecurrenteId;
