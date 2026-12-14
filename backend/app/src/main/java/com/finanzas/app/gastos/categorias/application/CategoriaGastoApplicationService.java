@@ -39,7 +39,7 @@ public class CategoriaGastoApplicationService implements CategoriaGastoApplicati
 		CategoriaGastoData data = new CategoriaGastoData(
 				categoria.getId(),
 				categoria.getUsuarioId().value(),
-				categoria.getNombre()
+				categoria.getDescripcion().value()
 		);
 		
 		return data;
@@ -48,10 +48,10 @@ public class CategoriaGastoApplicationService implements CategoriaGastoApplicati
     @Override
     @Transactional(readOnly = true)
     public boolean existePorNombre(
-	        String nombre,
+	        String descripcion,
 	        Long usuarioId
     		) {
-        return categoriaGastoRepository.existePorNombre(nombre, usuarioId);
+        return categoriaGastoRepository.existePorDescricion(descripcion, usuarioId);
     }
 
     @Override

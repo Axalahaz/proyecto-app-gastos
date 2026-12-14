@@ -10,6 +10,7 @@ import com.finanzas.app.gastos.categorias.domain.CategoriaGasto;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGastoRepository;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
 import com.finanzas.app.shared.domain.enums.TipoObjeto;
+import com.finanzas.app.shared.domain.vo.Descripcion;
 import com.finanzas.app.shared.domain.vo.Fecha;
 import com.finanzas.app.shared.domain.vo.UsuarioId;
 import com.finanzas.app.shared.exception.exceptionImpl.ConflictException;
@@ -26,22 +27,22 @@ public class RegistrarCategoriaGastoCommandService {
     private final UsuarioAutenticado usuarioAutenticado;
     
     public CategoriaGastoResponse ejecutar(
-    		String nombre
+    		String descripcion
     		) {
     	
     	Long usuarioId = usuarioAutenticado.obtenerId();
 
-    	String nombreTrim = nombre.trim();
+    	String descripcionTrim = descripcion.trim();
 
     	// control de duplicado
-    	if (categoriaRepository.existePorNombre(nombreTrim, usuarioId)) {
-        	throw new ConflictException("Ya existe una Categoria con ese nombre");
+    	if (categoriaRepository.existePorDescricion(descripcionTrim, usuarioId)) {
+        	throw new ConflictException("Ya existe una Categoria con esa descripcion");
         }   
     	
         
     	CategoriaGasto categoria = CategoriaGasto.crear(
     			new UsuarioId(usuarioId),
-    			nombreTrim,
+    			new Descripcion(descripcionTrim),
     			TipoObjeto.USUARIO,
     		   	new Fecha(LocalDateTime.now())
         );

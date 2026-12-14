@@ -13,7 +13,7 @@ public interface CategoriaGastoRepository {
 	// -------------------------------------------------------------
 
 	// Verifica duplicados
-	boolean existePorNombre(String nombre, Long usuarioId);
+	boolean existePorDescricion(String descripcion, Long usuarioId);
 
 	boolean existePorId(Long categoriaId, Long usuarioId);
 

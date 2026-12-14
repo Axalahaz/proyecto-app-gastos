@@ -3,10 +3,10 @@ package com.finanzas.app.gastos.categorias.domain;
 import java.time.LocalDateTime;
 
 import com.finanzas.app.shared.domain.enums.TipoObjeto;
+import com.finanzas.app.shared.domain.vo.Descripcion;
 import com.finanzas.app.shared.domain.vo.Fecha;
 import com.finanzas.app.shared.domain.vo.UsuarioId;
 import com.finanzas.app.shared.exception.exceptionImpl.ConflictException;
-import com.finanzas.app.shared.exception.exceptionImpl.ValidationException;
 
 import lombok.Getter;
 
@@ -15,7 +15,7 @@ public class CategoriaGasto {
 
     private Long id;
     private UsuarioId usuarioId;
-    private String nombre;
+    private Descripcion descripcion;
     private TipoObjeto tipo;
     private Fecha fechaCreacion;
     
@@ -25,16 +25,14 @@ public class CategoriaGasto {
     private CategoriaGasto(
     		Long id,
     		UsuarioId usuarioId,
-    		String nombre,
+    		Descripcion descripcion,
     		TipoObjeto tipo,
     		Fecha fechaCreacion
     		) {
-        
-        validarNombre(nombre);
 
         this.id = id;
         this.usuarioId = usuarioId;
-        this.nombre = nombre;
+        this.descripcion = descripcion;
         this.tipo = tipo;
         this.fechaCreacion = fechaCreacion;
     }
@@ -44,14 +42,14 @@ public class CategoriaGasto {
     
     public static CategoriaGasto crear(
     		UsuarioId usuarioId,
-    		String nombre,
+    		Descripcion descripcion,
     		TipoObjeto tipo,
     		Fecha fechaCreacion
     		) {
     	return new CategoriaGasto(
     			null, 
     			usuarioId,
-    			nombre, 
+    			descripcion, 
     			tipo, 
     			fechaCreacion
     	);
@@ -63,14 +61,14 @@ public class CategoriaGasto {
     public static CategoriaGasto reconstruir(
     		Long id,
     		UsuarioId usuarioId,
-    		String nombre,
+    		Descripcion descripcion,
     		TipoObjeto tipo,
     		Fecha fechaCreacion
     		) {
     	return new CategoriaGasto(
     			id, 
     			usuarioId,
-    			nombre, 
+    			descripcion, 
     			tipo, 
     	fechaCreacion);
     }
@@ -78,16 +76,11 @@ public class CategoriaGasto {
     // ----------------------------------
     // MODIFICAR
 
-    public void renombrar(String nuevoNombre) {
-    	if (nuevoNombre == null) {
-            return;
-        }
-
-        if (this.nombre.equals(nuevoNombre)) {
-            return;
-        }
-        validarNombre(nuevoNombre);
-        this.nombre = nuevoNombre;
+    public void actualizarDescripcion(Descripcion nuevaDescripcion) {
+    	if (this.descripcion.equals(nuevaDescripcion)) {
+			return;
+		}
+    	this.descripcion = nuevaDescripcion;
     }
     
     // ----------------------------------
@@ -98,16 +91,6 @@ public class CategoriaGasto {
     		throw new ConflictException(
     				"No se puede operar en una Categoria de Gasto propia del sistema");
     	}
-    }
-    
-    private void validarNombre(String nombre) {
-        if (nombre == null || nombre.isBlank()) {
-            throw ValidationException.of("El nombre de la categoría es obligatorio");
-        }
-
-        if (nombre.length() > 20) {
-            throw ValidationException.of("El nombre es demasiado largo Max. 20 Caracteres");
-        }
     }
     
     //****************

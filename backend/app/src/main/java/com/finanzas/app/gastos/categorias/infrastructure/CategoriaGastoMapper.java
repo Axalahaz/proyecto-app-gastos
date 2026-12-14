@@ -3,6 +3,7 @@ package com.finanzas.app.gastos.categorias.infrastructure;
 import org.springframework.stereotype.Component;
 
 import com.finanzas.app.gastos.categorias.domain.CategoriaGasto;
+import com.finanzas.app.shared.domain.vo.Descripcion;
 import com.finanzas.app.shared.domain.vo.Fecha;
 import com.finanzas.app.shared.domain.vo.UsuarioId;
 
@@ -21,7 +22,7 @@ public class CategoriaGastoMapper {
     	return CategoriaGastoEntityJPA.of(
     			categoriaGasto.getId(),
     			categoriaGasto.getUsuarioId().value(),
-    			categoriaGasto.getNombre(),
+    			categoriaGasto.getDescripcion().value(),
     			categoriaGasto.getTipo(),
     			categoriaGasto.getFechaCreacion().value()
     			);
@@ -41,7 +42,7 @@ public class CategoriaGastoMapper {
     	return CategoriaGasto.reconstruir(
     			entity.getId(),
     			UsuarioId.of(entity.getUsuarioId()),
-    			entity.getNombre(),
+    			new Descripcion(entity.getDescripcion()),
     			entity.getTipo(),
     			new Fecha(entity.getFechaCreacion())
     			);

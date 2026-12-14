@@ -8,6 +8,7 @@ import com.finanzas.app.gastos.categorias.domain.CategoriaGasto;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGastoRepository;
 import com.finanzas.app.gastos.categorias.application.dto.CategoriaGastoResponse;
 import com.finanzas.app.shared.application.security.UsuarioAutenticado;
+import com.finanzas.app.shared.domain.vo.Descripcion;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +27,7 @@ public class EditarCategoriaGastoCommandService {
 
     public CategoriaGastoResponse ejecutar(
     		Long categoriaId,
-    		String nombre
+    		String descripcion
     		) {
     	
     	Long usuarioId = usuarioAutenticado.obtenerId();
@@ -35,9 +36,9 @@ public class EditarCategoriaGastoCommandService {
     	
     	categoria.validarEsTipoUsuario();
     	
-    	String nombreTrim = nombre.trim();
-
-    	categoria.renombrar(nombreTrim);
+    	Descripcion descripcionTrim = new Descripcion(descripcion.trim());
+    	
+    	categoria.actualizarDescripcion(descripcionTrim);
     	
     	CategoriaGasto guardada = categoriaRepository.guardar(categoria);
         

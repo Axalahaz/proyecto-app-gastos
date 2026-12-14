@@ -49,8 +49,8 @@ public class CategoriaGastoRepositoryImpl implements CategoriaGastoRepository {
 	}
 
 	@Override
-	public boolean existePorNombre(String nombre, Long usuarioId) {
-		return jpaRepository.existePorNombre(nombre, usuarioId, TipoObjeto.SISTEMA);
+	public boolean existePorDescricion(String descripcion, Long usuarioId) {
+		return jpaRepository.existePorDescricion(descripcion, usuarioId, TipoObjeto.SISTEMA);
 	}
 	
 	@Override

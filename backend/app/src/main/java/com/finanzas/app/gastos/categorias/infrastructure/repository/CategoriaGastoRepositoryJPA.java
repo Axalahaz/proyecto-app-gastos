@@ -67,11 +67,11 @@ public interface CategoriaGastoRepositoryJPA extends JpaRepository<CategoriaGast
 	@Query("""
 		    SELECT CASE WHEN COUNT(cg) > 0 THEN true ELSE false END
 		    FROM CategoriaGastoEntityJPA cg
-		    WHERE cg.nombre = :nombre
+		    WHERE cg.descripcion = :descripcion
 		      AND (cg.usuarioId = :usuarioId OR cg.tipo = :tipoSistema)
 		    """)
-		boolean existePorNombre(
-				@Param("nombre") String nombre,
+		boolean existePorDescricion(
+				@Param("descripcion") String descripcion,
 			    @Param("usuarioId") Long usuarioId,
 			    @Param("tipoSistema") TipoObjeto tipoSistema
 			);

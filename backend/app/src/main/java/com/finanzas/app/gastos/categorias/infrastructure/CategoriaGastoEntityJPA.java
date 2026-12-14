@@ -39,7 +39,7 @@ public class CategoriaGastoEntityJPA {
 	private Long usuarioId;
     
 	@Column(nullable = false)
-    private String nombre;
+    private String descripcion;
 	
 	@Enumerated(EnumType.STRING)
 	@Column(name = "tipo_objeto", nullable = false)
@@ -54,7 +54,7 @@ public class CategoriaGastoEntityJPA {
     public static CategoriaGastoEntityJPA of(
     		Long id,
     		Long usuarioId,
-    		String nombre,
+    		String descripcion,
     		TipoObjeto tipo,
     		LocalDateTime fechaCreacion
     		) {
@@ -62,7 +62,7 @@ public class CategoriaGastoEntityJPA {
     	
     	entity.id = id;
     	entity.usuarioId = usuarioId;
-    	entity.nombre = nombre;
+    	entity.descripcion = descripcion;
     	entity.tipo = tipo;
     	entity.fechaCreacion = fechaCreacion;
     	return entity;
