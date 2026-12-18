@@ -1,4 +1,4 @@
-package com.finanzas.app.analisis.balance.application.dto.gasto;
+package com.finanzas.app.analisis.dashboard.application.dto.gasto;
 
 import java.math.BigDecimal;
 

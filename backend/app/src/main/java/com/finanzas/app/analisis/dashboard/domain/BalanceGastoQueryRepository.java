@@ -1,8 +1,8 @@
-package com.finanzas.app.analisis.balance.domain;
+package com.finanzas.app.analisis.dashboard.domain;
 
 import java.time.LocalDateTime;
 
-import com.finanzas.app.analisis.balance.application.dto.gasto.GastoResumenDto;
+import com.finanzas.app.analisis.dashboard.application.dto.gasto.GastoResumenDto;
 import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
 
 // READ MODEL

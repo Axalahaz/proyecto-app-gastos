@@ -1,13 +1,13 @@
-package com.finanzas.app.analisis.balance.application.service;
+package com.finanzas.app.analisis.dashboard.application.service;
 
 import java.time.LocalDate;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.finanzas.app.analisis.balance.application.dto.gasto.BalanceGastosResponse;
-import com.finanzas.app.analisis.balance.application.dto.gasto.GastoResumenDto;
-import com.finanzas.app.analisis.balance.domain.BalanceGastoQueryRepository;
+import com.finanzas.app.analisis.dashboard.application.dto.gasto.BalanceGastosResponse;
+import com.finanzas.app.analisis.dashboard.application.dto.gasto.GastoResumenDto;
+import com.finanzas.app.analisis.dashboard.domain.BalanceGastoQueryRepository;
 import com.finanzas.app.analisis.estadisticas.application.dto.PeriodoDto;
 import com.finanzas.app.analisis.shared.FiltroTipoPeriodo;
 import com.finanzas.app.analisis.shared.ResolverPeriodo;

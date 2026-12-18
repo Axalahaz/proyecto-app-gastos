@@ -1,4 +1,4 @@
-package com.finanzas.app.analisis.balance.presentation;
+package com.finanzas.app.analisis.dashboard.presentation;
 
 import java.time.LocalDate;
 
@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.finanzas.app.analisis.balance.application.dto.gasto.BalanceGastosResponse;
-import com.finanzas.app.analisis.balance.application.service.ObtenerBalanceGastoService;
+import com.finanzas.app.analisis.dashboard.application.dto.gasto.BalanceGastosResponse;
+import com.finanzas.app.analisis.dashboard.application.service.ObtenerBalanceGastoService;
 import com.finanzas.app.analisis.shared.FiltroTipoPeriodo;
 
 import lombok.RequiredArgsConstructor;
@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 @Validated
 @RestController
 @RequestMapping("/api/balance")
-public class BalanceController {
+public class DashboardController {
 
 	private final ObtenerBalanceGastoService balanceGastoService;
 	

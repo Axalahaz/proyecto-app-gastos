@@ -1,11 +1,11 @@
-package com.finanzas.app.analisis.balance.infrastructure;
+package com.finanzas.app.analisis.dashboard.infrastructure;
 
 import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Repository;
 
-import com.finanzas.app.analisis.balance.application.dto.gasto.GastoResumenDto;
-import com.finanzas.app.analisis.balance.domain.BalanceGastoQueryRepository;
+import com.finanzas.app.analisis.dashboard.application.dto.gasto.GastoResumenDto;
+import com.finanzas.app.analisis.dashboard.domain.BalanceGastoQueryRepository;
 import com.finanzas.app.gastos.gastos.application.dto.data.GastoResumenData;
 import com.finanzas.app.gastos.gastos.infrastructure.respository.GastoQueryRepositoryJPA;
 import com.finanzas.app.shared.domain.enums.EstadoMovimiento;
