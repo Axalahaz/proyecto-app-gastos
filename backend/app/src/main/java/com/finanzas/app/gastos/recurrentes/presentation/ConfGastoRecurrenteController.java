@@ -26,7 +26,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 @Validated
 @RestController
-@RequestMapping("/api/gasto-recurrente")
+@RequestMapping("/api/configuracion-gasto-recurrente")
 public class ConfGastoRecurrenteController {
 	
 	private final ActivarConfGastoRecurrenteCommandService activarConfGastoRecurrenteService;
