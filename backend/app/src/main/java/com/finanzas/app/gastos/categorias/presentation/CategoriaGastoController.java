@@ -46,7 +46,9 @@ public class CategoriaGastoController {
 			@Valid @RequestBody RegistrarCategoriaGastoRequest request){
 		
 		CategoriaGastoResponse response = registrarCategoriaService.ejecutar(
-				request.nombre());
+				request.nombre(),
+				request.favorita()
+				);
 		return ResponseEntity.status(HttpStatus.CREATED)
 				.body(response);
 	}
@@ -61,7 +63,8 @@ public class CategoriaGastoController {
 		
 		CategoriaGastoResponse response = editarCategoriaService.ejecutar(
 				categoriaId,
-				request.nombre()
+				request.nombre(),
+				request.favorita()
 				);
 		
 		return ResponseEntity.ok(response);

@@ -23,7 +23,8 @@ public class CategoriaGastoMapper {
     			categoriaGasto.getId(),
     			categoriaGasto.getUsuarioId().value(),
     			categoriaGasto.getDescripcion().value(),
-    			categoriaGasto.getTipo(),
+    			categoriaGasto.getOrigen(),
+    			categoriaGasto.isFavorita(),
     			categoriaGasto.getFechaCreacion().value()
     			);
     }
@@ -43,7 +44,8 @@ public class CategoriaGastoMapper {
     			entity.getId(),
     			UsuarioId.of(entity.getUsuarioId()),
     			new Descripcion(entity.getDescripcion()),
-    			entity.getTipo(),
+    			entity.getOrigen(),
+    			entity.isFavorita(),
     			new Fecha(entity.getFechaCreacion())
     			);
     }

@@ -2,7 +2,7 @@ package com.finanzas.app.gastos.categorias.infrastructure;
 
 import java.time.LocalDateTime;
 
-import com.finanzas.app.shared.domain.enums.TipoObjeto;
+import com.finanzas.app.shared.domain.enums.Origen;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -25,7 +25,7 @@ import lombok.NoArgsConstructor;
 		indexes = {
 		        @Index(
 		            name = "idx_categoria_tipo",
-		            columnList = "tipo_objeto"
+		            columnList = "origen"
 		        ),
 		}
 	)
@@ -42,8 +42,11 @@ public class CategoriaGastoEntityJPA {
     private String descripcion;
 	
 	@Enumerated(EnumType.STRING)
-	@Column(name = "tipo_objeto", nullable = false)
-	private TipoObjeto tipo;
+	@Column(name = "origen", nullable = false)
+	private Origen origen;
+	
+	@Column(nullable = false)
+    private boolean favorita;
 	
 	@Column(name = "fecha_creacion", nullable = false)
 	private LocalDateTime fechaCreacion;
@@ -55,7 +58,8 @@ public class CategoriaGastoEntityJPA {
     		Long id,
     		Long usuarioId,
     		String descripcion,
-    		TipoObjeto tipo,
+    		Origen origen,
+    		boolean favorita,
     		LocalDateTime fechaCreacion
     		) {
     	CategoriaGastoEntityJPA entity = new CategoriaGastoEntityJPA();
@@ -63,7 +67,8 @@ public class CategoriaGastoEntityJPA {
     	entity.id = id;
     	entity.usuarioId = usuarioId;
     	entity.descripcion = descripcion;
-    	entity.tipo = tipo;
+    	entity.origen = origen;
+    	entity.favorita = favorita;
     	entity.fechaCreacion = fechaCreacion;
     	return entity;
     }

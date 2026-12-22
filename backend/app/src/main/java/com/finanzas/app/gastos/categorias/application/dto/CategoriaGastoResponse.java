@@ -1,14 +1,16 @@
 package com.finanzas.app.gastos.categorias.application.dto;
 
+import com.finanzas.app.shared.domain.enums.Origen;
+
 import java.time.LocalDateTime;
 
-import com.finanzas.app.shared.domain.enums.TipoObjeto;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGasto;
 
 public record CategoriaGastoResponse(
     Long id,
     String descripcion,
-    TipoObjeto tipo,
+    Origen origen,
+    boolean favorita,
     LocalDateTime fechaCreacion
 ) {
 	
@@ -16,7 +18,8 @@ public record CategoriaGastoResponse(
     	return new CategoriaGastoResponse(
     			categoriaGasto.getId(),
     			categoriaGasto.getDescripcion().value(),
-    			categoriaGasto.getTipo(),
+    			categoriaGasto.getOrigen(),
+    			categoriaGasto.isFavorita(),
     			categoriaGasto.getFechaCreacion().value()
     			);
     }

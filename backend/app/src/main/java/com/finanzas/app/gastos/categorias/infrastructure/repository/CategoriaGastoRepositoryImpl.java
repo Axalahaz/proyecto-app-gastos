@@ -9,7 +9,7 @@ import com.finanzas.app.gastos.categorias.domain.CategoriaGasto;
 import com.finanzas.app.gastos.categorias.domain.CategoriaGastoRepository;
 import com.finanzas.app.gastos.categorias.infrastructure.CategoriaGastoEntityJPA;
 import com.finanzas.app.gastos.categorias.infrastructure.CategoriaGastoMapper;
-import com.finanzas.app.shared.domain.enums.TipoObjeto;
+import com.finanzas.app.shared.domain.enums.Origen;
 
 import lombok.RequiredArgsConstructor;
 
@@ -29,13 +29,13 @@ public class CategoriaGastoRepositoryImpl implements CategoriaGastoRepository {
 	
 	@Override
 	public Optional<CategoriaGasto> buscarPorId(Long categoriaId, Long usuarioId) {
-		return jpaRepository.buscarPorId(categoriaId, usuarioId, TipoObjeto.SISTEMA)
+		return jpaRepository.buscarPorId(categoriaId, usuarioId, Origen.SISTEMA)
 				.map(categoriaGastoMapper::mapToDomain);
 	}
 
 	@Override
 	public List<CategoriaGasto> listarTodos(Long usuarioId) {
-		return jpaRepository.listarTodos(usuarioId, TipoObjeto.SISTEMA)
+		return jpaRepository.listarTodos(usuarioId, Origen.SISTEMA)
 				.stream()
 				.map(categoriaGastoMapper::mapToDomain)
 				.toList();
@@ -44,22 +44,22 @@ public class CategoriaGastoRepositoryImpl implements CategoriaGastoRepository {
 
 	@Override
 	public int eliminar(Long categoriaId, Long usuarioId) {
-		return jpaRepository.eliminar(categoriaId, usuarioId, TipoObjeto.USUARIO);		
+		return jpaRepository.eliminar(categoriaId, usuarioId, Origen.USUARIO);		
 		
 	}
 
 	@Override
 	public boolean existePorDescricion(String descripcion, Long usuarioId) {
-		return jpaRepository.existePorDescricion(descripcion, usuarioId, TipoObjeto.SISTEMA);
+		return jpaRepository.existePorDescricion(descripcion, usuarioId, Origen.SISTEMA);
 	}
 	
 	@Override
 	public boolean existePorId(Long categoriaId, Long usuarioId) {
-		return jpaRepository.existePorId(categoriaId, usuarioId, TipoObjeto.SISTEMA);
+		return jpaRepository.existePorId(categoriaId, usuarioId, Origen.SISTEMA);
 	}
 
 	@Override
 	public int eliminarDatosDeUsuario(Long usuarioId) {
-		return jpaRepository.eliminarDatosDeUsuario(usuarioId, TipoObjeto.USUARIO);
+		return jpaRepository.eliminarDatosDeUsuario(usuarioId, Origen.USUARIO);
 	}
 }

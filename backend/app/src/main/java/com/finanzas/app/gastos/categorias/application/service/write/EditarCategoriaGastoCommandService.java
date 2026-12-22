@@ -27,18 +27,23 @@ public class EditarCategoriaGastoCommandService {
 
     public CategoriaGastoResponse ejecutar(
     		Long categoriaId,
-    		String descripcion
+    		String descripcion,
+    		boolean favorita
     		) {
     	
     	Long usuarioId = usuarioAutenticado.obtenerId();
 
     	CategoriaGasto categoria = categoriaQuery.obtenerPorId(categoriaId, usuarioId);
     	
-    	categoria.validarEsTipoUsuario();
+    	if(descripcion != null) {
+    		categoria.validarEsOrigenUsuario();
+    		
+    		Descripcion descripcionTrim = new Descripcion(descripcion.trim());
+    		
+    		categoria.actualizarDescripcion(descripcionTrim);
+    	}
     	
-    	Descripcion descripcionTrim = new Descripcion(descripcion.trim());
-    	
-    	categoria.actualizarDescripcion(descripcionTrim);
+    	categoria.editarFavorita(favorita);
     	
     	CategoriaGasto guardada = categoriaRepository.guardar(categoria);
         

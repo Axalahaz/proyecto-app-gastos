@@ -9,7 +9,7 @@ public interface CategoriaGastoRepository {
 
 	// -------------------------------------------------------------
 	// - Consideran el usuario al que pertenece la categoría.
-	// - Respetan el tipo de objeto: SISTEMA o USUARIO, según corresponda a la operación.
+	// - Respetan el origen: SISTEMA o USUARIO, según corresponda a la operación.
 	// -------------------------------------------------------------
 
 	// Verifica duplicados

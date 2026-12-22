@@ -2,7 +2,7 @@ package com.finanzas.app.gastos.categorias.domain;
 
 import java.time.LocalDateTime;
 
-import com.finanzas.app.shared.domain.enums.TipoObjeto;
+import com.finanzas.app.shared.domain.enums.Origen;
 import com.finanzas.app.shared.domain.vo.Descripcion;
 import com.finanzas.app.shared.domain.vo.Fecha;
 import com.finanzas.app.shared.domain.vo.UsuarioId;
@@ -16,7 +16,8 @@ public class CategoriaGasto {
     private Long id;
     private UsuarioId usuarioId;
     private Descripcion descripcion;
-    private TipoObjeto tipo;
+    private Origen origen;
+    private boolean favorita;
     private Fecha fechaCreacion;
     
     // ----------------------------------
@@ -26,14 +27,16 @@ public class CategoriaGasto {
     		Long id,
     		UsuarioId usuarioId,
     		Descripcion descripcion,
-    		TipoObjeto tipo,
+    		Origen origen,
+    		boolean favorita,
     		Fecha fechaCreacion
     		) {
 
         this.id = id;
         this.usuarioId = usuarioId;
         this.descripcion = descripcion;
-        this.tipo = tipo;
+        this.origen = origen;
+        this.favorita = favorita;
         this.fechaCreacion = fechaCreacion;
     }
     
@@ -43,14 +46,16 @@ public class CategoriaGasto {
     public static CategoriaGasto crear(
     		UsuarioId usuarioId,
     		Descripcion descripcion,
-    		TipoObjeto tipo,
+    		Origen origen,
+    		boolean favorita,
     		Fecha fechaCreacion
     		) {
     	return new CategoriaGasto(
     			null, 
     			usuarioId,
     			descripcion, 
-    			tipo, 
+    			origen, 
+    			favorita,
     			fechaCreacion
     	);
     }
@@ -62,32 +67,40 @@ public class CategoriaGasto {
     		Long id,
     		UsuarioId usuarioId,
     		Descripcion descripcion,
-    		TipoObjeto tipo,
+    		Origen origen,
+    		boolean favorita,
     		Fecha fechaCreacion
     		) {
     	return new CategoriaGasto(
     			id, 
     			usuarioId,
     			descripcion, 
-    			tipo, 
-    	fechaCreacion);
+    			origen, 
+    			favorita,
+    			fechaCreacion
+    			);
     }
 
     // ----------------------------------
     // MODIFICAR
 
     public void actualizarDescripcion(Descripcion nuevaDescripcion) {
+    	validarEsOrigenUsuario();
     	if (this.descripcion.equals(nuevaDescripcion)) {
 			return;
 		}
     	this.descripcion = nuevaDescripcion;
     }
     
+    public void editarFavorita(boolean nuevaFavorita) {
+    	this.favorita = nuevaFavorita;
+    }
+    
     // ----------------------------------
     // VALIDACIONES
     
-    public void validarEsTipoUsuario() {
-        if(this.tipo == TipoObjeto.SISTEMA) {
+    public void validarEsOrigenUsuario() {
+        if(this.origen == Origen.SISTEMA) {
     		throw new ConflictException(
     				"No se puede operar en una Categoria de Gasto propia del sistema");
     	}
@@ -97,7 +110,7 @@ public class CategoriaGasto {
     //!!!!!!!! VALIDACION DE EN EL DIA Y DENTRO DE UNA HORA    
     
     public void validarEliminacion(LocalDateTime tiempoActual) {
-    	validarEsTipoUsuario();
+    	validarEsOrigenUsuario();
     	LocalDateTime fechaCreacion = this.fechaCreacion.value();
     	
     	if (tiempoActual.isBefore(fechaCreacion)
