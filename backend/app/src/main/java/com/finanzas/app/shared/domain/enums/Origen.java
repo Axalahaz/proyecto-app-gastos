@@ -1,6 +1,6 @@
 package com.finanzas.app.shared.domain.enums;
 
-public enum TipoObjeto {
+public enum Origen {
 	SISTEMA,
 	USUARIO
 }
