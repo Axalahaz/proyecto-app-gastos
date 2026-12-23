@@ -63,7 +63,7 @@ public class GastoController {
 		GastoResponse response = registrarGastoDesdeRecurrenteService.ejecutar(
 				request.importe(),
 				request.confGastoRecurrenteId(),
-				request.fechaPagoRecurrente()
+				request.fechaVencimientoRecurrente()
 				);
 		
 		return ResponseEntity.status(HttpStatus.CREATED)

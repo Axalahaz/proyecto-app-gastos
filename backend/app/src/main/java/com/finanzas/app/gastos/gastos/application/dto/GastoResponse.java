@@ -13,7 +13,7 @@ public record GastoResponse(
     String descripcion,
     LocalDateTime fechaCreacion,
     LocalDateTime fechaModificacion,
-    LocalDateTime fechaPagoRecurrente,
+    LocalDateTime fechaVencimientoRecurrente,
     String estado,
     Long categoriaGastoId,
     Long confGastoRecurrenteId

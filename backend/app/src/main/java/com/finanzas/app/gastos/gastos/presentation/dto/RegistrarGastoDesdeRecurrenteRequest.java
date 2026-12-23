@@ -18,7 +18,7 @@ public record RegistrarGastoDesdeRecurrenteRequest(
     @Positive(message = "El id de gasto recurrente debe ser positivo")
     Long confGastoRecurrenteId,
 
-    @NotNull(message = "La fecha de pago recurrente a impactar es obligatoria")
-    LocalDateTime fechaPagoRecurrente
+    @NotNull(message = "La fecha de vencimiento recurrente que se pago es obligatoria")
+    LocalDateTime fechaVencimientoRecurrente
     
 ) {}

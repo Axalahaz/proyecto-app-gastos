@@ -45,7 +45,7 @@ public class RegistrarGastoDesdeRecurrenteCommandService {
     public GastoResponse ejecutar(
     		BigDecimal importe, 
     		Long confGastoRecurrenteId,
-    		LocalDateTime fechaPagoRecurrente
+    		LocalDateTime fechaVencimientoRecurrente
     		) {
     	
     	Long usuarioId = usuarioAutenticado.obtenerId();
@@ -63,7 +63,7 @@ public class RegistrarGastoDesdeRecurrenteCommandService {
     	categoriaApplication.existePorId(confGastoRecurrente.categoriaGastoId(), usuarioId);
 
     	// Comprobar si ya existe un gasto para la fecha seleccionada de pago
-    	LocalDate fechaSeleccionada = fechaPagoRecurrente.toLocalDate();
+    	LocalDate fechaSeleccionada = fechaVencimientoRecurrente.toLocalDate();
     	LocalDateTime fechaInicio;
     	LocalDateTime fechaFin;
     	Frecuencia frecuencia = Frecuencia.valueOf(confGastoRecurrente.frecuencia());
@@ -99,7 +99,7 @@ public class RegistrarGastoDesdeRecurrenteCommandService {
         		usuarioId,
         		importe,
                 confGastoRecurrente.descripcion(),
-                fechaPagoRecurrente,
+                fechaVencimientoRecurrente,
                 confGastoRecurrente.categoriaGastoId(),
                 confGastoRecurrente.id()
         );
